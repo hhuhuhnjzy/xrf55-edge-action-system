@@ -1,0 +1,17 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+dist/
+node_modules/
+*.tmp
+__pycache__/
+*.pyc
+*.part
+.venv/
+experiments/cache/rfid/
+experiments/cache/rgb/
+experiments/cache/models/
+experiments/results-rerun/
+/experiments/XRF55三方向_离线演示.html
+/xrf55-node-benchmark.json

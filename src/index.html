@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XRF55 RFID 动作识别系统</title>
+  <style><!-- CSS --></style>
+  <script type="importmap"><!-- MODULES --></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div><strong>XRF55</strong><span>RFID 动作识别</span></div>
+      </div>
+      <nav aria-label="系统功能" class="app-nav">
+        <button type="button" data-view="recognize" aria-current="page">动作识别</button>
+        <button type="button" data-view="versions">模型版本</button>
+        <button type="button" data-view="performance">性能评测</button>
+        <button type="button" data-view="lab">GPU 对照实验</button>
+      </nav>
+      <div class="side-status">
+        <span>当前模型</span>
+        <strong id="side-version">正在初始化</strong>
+        <span id="side-classes"></span>
+        <span id="storage-status"></span>
+      </div>
+    </aside>
+
+    <main>
+      <div class="topline">
+        <span>边缘计算课程 <span class="pipe"></span> 系统展示</span>
+        <span class="status"><i></i> 本机离线运行</span>
+      </div>
+      <p id="startup" role="status">正在载入 XRF55 数据和基础模型。</p>
+      <noscript><p>请启用浏览器的 JavaScript 后打开系统。</p></noscript>
+
+      <section class="page" id="view-recognize" hidden aria-labelledby="recognize-title">
+        <header class="intro">
+          <div>
+            <h1 id="recognize-title">动作识别</h1>
+            <p>从留出测试人员的 5 秒 RFID 片段中选择一段，用当前模型识别。</p>
+          </div>
+          <span class="pill" id="recognize-version"></span>
+        </header>
+        <form class="card selector-card" id="recognition-form">
+          <label>动作筛选
+            <select id="action-filter" aria-label="筛选实际动作"></select>
+          </label>
+          <label>测试片段
+            <select id="clip-select" aria-label="选择测试片段"></select>
+          </label>
+          <div class="button-group">
+            <button type="button" class="secondary" id="select-jump">开合跳示例</button>
+            <button type="submit" class="primary" id="recognize-button">识别片段</button>
+          </div>
+        </form>
+        <div class="columns recognition-grid" id="recognition-exhibit">
+          <article class="card signal-card">
+            <div class="card-heading">
+              <div><h2>相位回放</h2><p id="clip-meta"></p></div>
+              <button type="button" class="secondary small" id="play-signal">播放 5 秒</button>
+            </div>
+            <div class="signal-legend" id="wave-legend">
+              <span data-tag="4">标签 4</span><span data-tag="11">标签 11</span><span data-tag="19">标签 19</span>
+            </div>
+            <canvas id="signal" role="img" aria-label="当前 RFID 窗口中的相对相位曲线"></canvas>
+            <div class="scrubber">
+              <label for="seek">回放位置</label>
+              <input id="seek" type="range" min="0" max="5000" step="10" value="0">
+              <output id="seek-time" for="seek">0.00 s</output>
+            </div>
+          </article>
+          <article class="card prediction-card">
+            <div class="card-heading"><div><h2>识别结果</h2><p id="prediction-source"></p></div></div>
+            <div id="prediction" aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="view-versions" hidden aria-labelledby="versions-title">
+        <header class="intro">
+          <div>
+            <h1 id="versions-title">模型版本</h1>
+            <p>使用独立验证人员的数据检查候选模型，发布后保留上一版。</p>
+          </div>
+          <button type="button" class="secondary" id="restore-base">重置演示</button>
+        </header>
+        <div id="version-steps" class="version-steps" aria-label="预置模型版本"></div>
+        <div class="columns release-grid" id="release-exhibit">
+          <article class="card release-card">
+            <div class="card-heading">
+              <div><h2>候选验证</h2><p id="next-labels"></p></div>
+            </div>
+            <div class="button-group release-buttons">
+              <button type="button" class="secondary" id="normal-check">验证正确标签</button>
+              <button type="button" class="secondary" id="wrong-check">模拟错标</button>
+              <button type="button" class="primary" id="release-button">发布候选</button>
+            </div>
+            <div id="validation-result" aria-live="polite"></div>
+          </article>
+          <article class="card audit-card">
+            <div class="card-heading">
+              <div><h2>版本记录</h2><p id="audit-active"></p></div>
+              <button type="button" class="secondary small" id="rollback-button">回滚上一版</button>
+            </div>
+            <ol id="audit-log" class="audit-log" aria-live="polite"></ol>
+            <button type="button" class="text-button" id="download-audit">导出记录</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="view-performance" hidden aria-labelledby="performance-title">
+        <header class="intro">
+          <div>
+            <h1 id="performance-title">性能评测</h1>
+            <p>三个留出测试人员的识别准确率，以及本机计算耗时。</p>
+          </div>
+          <div class="button-group">
+            <button type="button" class="secondary" id="export-report" disabled>导出结果</button>
+            <button type="button" class="primary" id="run-benchmark">运行本机评测</button>
+          </div>
+        </header>
+        <p class="sheet-status" id="benchmark-status" role="status"></p>
+        <div id="metric-cards" class="metric-cards"></div>
+        <div class="columns performance-grid" id="performance-exhibit">
+          <article class="card">
+            <div class="card-heading"><div><h2>版本测试</h2><p>固定基础四类便于比较更新后的保留情况。</p></div></div>
+            <div class="table-wrap" id="accuracy-table"></div>
+            <p class="card-note" id="benchmark-units"></p>
+          </article>
+          <article class="card">
+            <div class="card-heading">
+              <div><h2>分类混淆</h2><p>行是真实动作，列是预测动作。</p></div>
+              <label class="filter-short">版本 <select id="matrix-version" aria-label="选择混淆矩阵版本"></select></label>
+            </div>
+            <div class="table-wrap" id="matrix"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page" id="view-lab" hidden aria-labelledby="lab-title">
+        <header class="intro">
+          <div>
+            <h1 id="lab-title">GPU 对照实验</h1>
+            <p>读取已保存的 GPU 结果，查看 12 类 RFID 对照实验。</p>
+          </div>
+          <label class="filter-short">研究方向
+            <select id="lab-direction">
+              <option value="zero">零样本识别</option>
+              <option value="incremental">类别增量</option>
+              <option value="distill">数据集蒸馏</option>
+            </select>
+          </label>
+        </header>
+        <div id="lab-content"></div>
+      </section>
+    </main>
+  </div>
+  <script id="xrf-inputs" type="application/json"><!-- DATA --></script>
+  <script type="module">import '#app';</script>
+</body>
+</html>

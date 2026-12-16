@@ -1,0 +1,4630 @@
+{
+  "environment": {
+    "device": "mps",
+    "torch": "2.11.0",
+    "os": "27.2.1",
+    "architecture": "arm64",
+    "python": "3.12.16",
+    "cpu_fallback": "0",
+    "gpu": "Apple M5 Pro",
+    "gpu_cores": 20
+  },
+  "folds": [
+    [
+      8,
+      29,
+      37
+    ],
+    [
+      2,
+      32,
+      45
+    ],
+    [
+      1,
+      23,
+      36
+    ],
+    [
+      11,
+      31,
+      39
+    ]
+  ],
+  "seeds": [
+    11,
+    23,
+    37
+  ],
+  "models": {
+    "audio": {
+      "model": "PANNs Cnn6",
+      "weights_sha256": "8a17541944f2623a2a0164e072ac2f915dcedca99968083cc44bfbc7eb682275",
+      "weights_source": "https://zenodo.org/records/3987831/files/Cnn6_mAP%3D0.343.pth?download=1",
+      "input_windows": 2640,
+      "shape": [
+        2640,
+        512
+      ],
+      "seconds": 3.2419995830005064,
+      "audio_representation": "wrapped phase delta integrated and modulated onto 23 fixed carriers",
+      "audio_proxy_sample_rate": 32000,
+      "audio_proxy_seconds": 1.0
+    },
+    "clip": {
+      "model": "OpenAI CLIP ViT-B/32",
+      "weights_sha256": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+      "weights_source": "https://openaipublic.azureedge.net/clip/models/40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af/ViT-B-32.pt",
+      "rgb_source": "https://www.kaggle.com/datasets/airslab2020/xrf55-rgb-depth-ir",
+      "rgb_archive": "airslab2020/xrf55-rgb-depth-ir",
+      "participants": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "clips": 600,
+      "sampled_frames_per_clip": 4,
+      "requested_frame_seconds": [
+        0.8,
+        1.9,
+        3.0,
+        4.1
+      ],
+      "prompts": {
+        "1": [
+          "a photo of a person carrying a heavy object with both hands.",
+          "a video frame of someone carrying a heavy object with both hands.",
+          "a person in a room is carrying a heavy object with both hands.",
+          "the action of carrying a heavy object with both hands in an indoor scene."
+        ],
+        "2": [
+          "a photo of a person mopping the floor.",
+          "a video frame of someone mopping the floor.",
+          "a person in a room is mopping the floor.",
+          "the action of mopping the floor in an indoor scene."
+        ],
+        "8": [
+          "a photo of a person putting a hat on their head.",
+          "a video frame of someone putting a hat on their head.",
+          "a person in a room is putting a hat on their head.",
+          "the action of putting a hat on their head in an indoor scene."
+        ],
+        "11": [
+          "a photo of a person combing their hair.",
+          "a video frame of someone combing their hair.",
+          "a person in a room is combing their hair.",
+          "the action of combing their hair in an indoor scene."
+        ],
+        "23": [
+          "a photo of a person doing a bodyweight squat.",
+          "a video frame of someone doing a bodyweight squat.",
+          "a person in a room is doing a bodyweight squat.",
+          "the action of doing a bodyweight squat in an indoor scene."
+        ],
+        "29": [
+          "a photo of a person doing jumping jacks.",
+          "a video frame of someone doing jumping jacks.",
+          "a person in a room is doing jumping jacks.",
+          "the action of doing jumping jacks in an indoor scene."
+        ],
+        "31": [
+          "a photo of a person waving one hand.",
+          "a video frame of someone waving one hand.",
+          "a person in a room is waving one hand.",
+          "the action of waving one hand in an indoor scene."
+        ],
+        "32": [
+          "a photo of a person clapping their hands.",
+          "a video frame of someone clapping their hands.",
+          "a person in a room is clapping their hands.",
+          "the action of clapping their hands in an indoor scene."
+        ],
+        "36": [
+          "a photo of a person sitting down on a chair.",
+          "a video frame of someone sitting down on a chair.",
+          "a person in a room is sitting down on a chair.",
+          "the action of sitting down on a chair in an indoor scene."
+        ],
+        "37": [
+          "a photo of a person standing up from a chair.",
+          "a video frame of someone standing up from a chair.",
+          "a person in a room is standing up from a chair.",
+          "the action of standing up from a chair in an indoor scene."
+        ],
+        "39": [
+          "a photo of a person walking across the room.",
+          "a video frame of someone walking across the room.",
+          "a person in a room is walking across the room.",
+          "the action of walking across the room in an indoor scene."
+        ],
+        "45": [
+          "a photo of a person stamping one foot on the floor.",
+          "a video frame of someone stamping one foot on the floor.",
+          "a person in a room is stamping one foot on the floor.",
+          "the action of stamping one foot on the floor in an indoor scene."
+        ]
+      },
+      "seconds": 40.27936083299937
+    }
+  },
+  "batch_size": 48,
+  "train_steps": 140,
+  "records": [
+    {
+      "fold": 1,
+      "seed": 11,
+      "method": "rf_text",
+      "seen": [
+        1,
+        2,
+        11,
+        23,
+        31,
+        32,
+        36,
+        39,
+        45
+      ],
+      "unseen": [
+        8,
+        29,
+        37
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 100,
+        "seconds": 0.9055012090011587,
+        "validation_seen_only": 0.5888888835906982,
+        "trainable_parameters": 125504
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 91,
+          "accuracy": 0.5055555555555555
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 225,
+          "accuracy": 0.4166666666666667
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 225,
+          "accuracy": 0.3125
+        },
+        "per_unseen_class": {
+          "8": {
+            "n": 60,
+            "correct": 25,
+            "accuracy": 0.4166666666666667
+          },
+          "29": {
+            "n": 60,
+            "correct": 6,
+            "accuracy": 0.1
+          },
+          "37": {
+            "n": 60,
+            "correct": 60,
+            "accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 23,
+      "method": "rf_text",
+      "seen": [
+        1,
+        2,
+        11,
+        23,
+        31,
+        32,
+        36,
+        39,
+        45
+      ],
+      "unseen": [
+        8,
+        29,
+        37
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 60,
+        "seconds": 0.18268958400039992,
+        "validation_seen_only": 0.6111111044883728,
+        "trainable_parameters": 125504
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 105,
+          "accuracy": 0.5833333333333334
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 240,
+          "accuracy": 0.4444444444444444
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 240,
+          "accuracy": 0.3333333333333333
+        },
+        "per_unseen_class": {
+          "8": {
+            "n": 60,
+            "correct": 31,
+            "accuracy": 0.5166666666666667
+          },
+          "29": {
+            "n": 60,
+            "correct": 14,
+            "accuracy": 0.23333333333333334
+          },
+          "37": {
+            "n": 60,
+            "correct": 60,
+            "accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 37,
+      "method": "rf_text",
+      "seen": [
+        1,
+        2,
+        11,
+        23,
+        31,
+        32,
+        36,
+        39,
+        45
+      ],
+      "unseen": [
+        8,
+        29,
+        37
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 60,
+        "seconds": 0.17210591699949873,
+        "validation_seen_only": 0.6194444298744202,
+        "trainable_parameters": 125504
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 95,
+          "accuracy": 0.5277777777777778
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 223,
+          "accuracy": 0.412962962962963
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 223,
+          "accuracy": 0.30972222222222223
+        },
+        "per_unseen_class": {
+          "8": {
+            "n": 60,
+            "correct": 28,
+            "accuracy": 0.4666666666666667
+          },
+          "29": {
+            "n": 60,
+            "correct": 7,
+            "accuracy": 0.11666666666666667
+          },
+          "37": {
+            "n": 60,
+            "correct": 60,
+            "accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 11,
+      "method": "audio_text",
+      "seen": [
+        1,
+        2,
+        11,
+        23,
+        31,
+        32,
+        36,
+        39,
+        45
+      ],
+      "unseen": [
+        8,
+        29,
+        37
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 40,
+        "seconds": 0.21457008400102495,
+        "validation_seen_only": 0.4583333432674408,
+        "trainable_parameters": 197696
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 88,
+          "accuracy": 0.4888888888888889
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 225,
+          "accuracy": 0.4166666666666667
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 225,
+          "accuracy": 0.3125
+        },
+        "per_unseen_class": {
+          "8": {
+            "n": 60,
+            "correct": 18,
+            "accuracy": 0.3
+          },
+          "29": {
+            "n": 60,
+            "correct": 27,
+            "accuracy": 0.45
+          },
+          "37": {
+            "n": 60,
+            "correct": 43,
+            "accuracy": 0.7166666666666667
+          }
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 23,
+      "method": "audio_text",
+      "seen": [
+        1,
+        2,
+        11,
+        23,
+        31,
+        32,
+        36,
+        39,
+        45
+      ],
+      "unseen": [
+        8,
+        29,
+        37
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 40,
+        "seconds": 0.18097141699945496,
+        "validation_seen_only": 0.43888887763023376,
+        "trainable_parameters": 197696
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 96,
+          "accuracy": 0.5333333333333333
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 221,
+          "accuracy": 0.40925925925925927
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 221,
+          "accuracy": 0.30694444444444446
+        },
+        "per_unseen_class": {
+          "8": {
+            "n": 60,
+            "correct": 11,
+            "accuracy": 0.18333333333333332
+          },
+          "29": {
+            "n": 60,
+            "correct": 33,
+            "accuracy": 0.55
+          },
+          "37": {
+            "n": 60,
+            "correct": 52,
+            "accuracy": 0.8666666666666667
+          }
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 37,
+      "method": "audio_text",
+      "seen": [
+        1,
+        2,
+        11,
+        23,
+        31,
+        32,
+        36,
+        39,
+        45
+      ],
+      "unseen": [
+        8,
+        29,
+        37
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 40,
+        "seconds": 0.1802056670003367,
+        "validation_seen_only": 0.46388888359069824,
+        "trainable_parameters": 197696
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 93,
+          "accuracy": 0.5166666666666667
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 219,
+          "accuracy": 0.40555555555555556
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 219,
+          "accuracy": 0.30416666666666664
+        },
+        "per_unseen_class": {
+          "8": {
+            "n": 60,
+            "correct": 10,
+            "accuracy": 0.16666666666666666
+          },
+          "29": {
+            "n": 60,
+            "correct": 31,
+            "accuracy": 0.5166666666666667
+          },
+          "37": {
+            "n": 60,
+            "correct": 52,
+            "accuracy": 0.8666666666666667
+          }
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 11,
+      "method": "fusion_text",
+      "seen": [
+        1,
+        2,
+        11,
+        23,
+        31,
+        32,
+        36,
+        39,
+        45
+      ],
+      "unseen": [
+        8,
+        29,
+        37
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 40,
+        "seconds": 0.23390808399926755,
+        "validation_seen_only": 0.6083333492279053,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 112,
+          "accuracy": 0.6222222222222222
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 236,
+          "accuracy": 0.43703703703703706
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 236,
+          "accuracy": 0.3277777777777778
+        },
+        "per_unseen_class": {
+          "8": {
+            "n": 60,
+            "correct": 24,
+            "accuracy": 0.4
+          },
+          "29": {
+            "n": 60,
+            "correct": 28,
+            "accuracy": 0.4666666666666667
+          },
+          "37": {
+            "n": 60,
+            "correct": 60,
+            "accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 23,
+      "method": "fusion_text",
+      "seen": [
+        1,
+        2,
+        11,
+        23,
+        31,
+        32,
+        36,
+        39,
+        45
+      ],
+      "unseen": [
+        8,
+        29,
+        37
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.18206262500098092,
+        "validation_seen_only": 0.6000000238418579,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 113,
+          "accuracy": 0.6277777777777778
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 256,
+          "accuracy": 0.4740740740740741
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 256,
+          "accuracy": 0.35555555555555557
+        },
+        "per_unseen_class": {
+          "8": {
+            "n": 60,
+            "correct": 29,
+            "accuracy": 0.48333333333333334
+          },
+          "29": {
+            "n": 60,
+            "correct": 25,
+            "accuracy": 0.4166666666666667
+          },
+          "37": {
+            "n": 60,
+            "correct": 59,
+            "accuracy": 0.9833333333333333
+          }
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 37,
+      "method": "fusion_text",
+      "seen": [
+        1,
+        2,
+        11,
+        23,
+        31,
+        32,
+        36,
+        39,
+        45
+      ],
+      "unseen": [
+        8,
+        29,
+        37
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 100,
+        "seconds": 0.178335499998866,
+        "validation_seen_only": 0.5972222089767456,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 112,
+          "accuracy": 0.6222222222222222
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 256,
+          "accuracy": 0.4740740740740741
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 256,
+          "accuracy": 0.35555555555555557
+        },
+        "per_unseen_class": {
+          "8": {
+            "n": 60,
+            "correct": 29,
+            "accuracy": 0.48333333333333334
+          },
+          "29": {
+            "n": 60,
+            "correct": 24,
+            "accuracy": 0.4
+          },
+          "37": {
+            "n": 60,
+            "correct": 59,
+            "accuracy": 0.9833333333333333
+          }
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 11,
+      "method": "fusion_shuffled",
+      "seen": [
+        1,
+        2,
+        11,
+        23,
+        31,
+        32,
+        36,
+        39,
+        45
+      ],
+      "unseen": [
+        8,
+        29,
+        37
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.201188707998881,
+        "validation_seen_only": 0.6083333492279053,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 97,
+          "accuracy": 0.5388888888888889
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 256,
+          "accuracy": 0.4740740740740741
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 256,
+          "accuracy": 0.35555555555555557
+        },
+        "per_unseen_class": {
+          "8": {
+            "n": 60,
+            "correct": 20,
+            "accuracy": 0.3333333333333333
+          },
+          "29": {
+            "n": 60,
+            "correct": 17,
+            "accuracy": 0.2833333333333333
+          },
+          "37": {
+            "n": 60,
+            "correct": 60,
+            "accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 23,
+      "method": "fusion_shuffled",
+      "seen": [
+        1,
+        2,
+        11,
+        23,
+        31,
+        32,
+        36,
+        39,
+        45
+      ],
+      "unseen": [
+        8,
+        29,
+        37
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 60,
+        "seconds": 0.19711604199983412,
+        "validation_seen_only": 0.6027777791023254,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 106,
+          "accuracy": 0.5888888888888889
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 263,
+          "accuracy": 0.48703703703703705
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 263,
+          "accuracy": 0.36527777777777776
+        },
+        "per_unseen_class": {
+          "8": {
+            "n": 60,
+            "correct": 25,
+            "accuracy": 0.4166666666666667
+          },
+          "29": {
+            "n": 60,
+            "correct": 21,
+            "accuracy": 0.35
+          },
+          "37": {
+            "n": 60,
+            "correct": 60,
+            "accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 37,
+      "method": "fusion_shuffled",
+      "seen": [
+        1,
+        2,
+        11,
+        23,
+        31,
+        32,
+        36,
+        39,
+        45
+      ],
+      "unseen": [
+        8,
+        29,
+        37
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 100,
+        "seconds": 0.19110191599975224,
+        "validation_seen_only": 0.6027777791023254,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 102,
+          "accuracy": 0.5666666666666667
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 253,
+          "accuracy": 0.4685185185185185
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 1,
+          "accuracy": 0.005555555555555556
+        },
+        "hmean": 0.010980902777777779,
+        "generalized_all": {
+          "n": 720,
+          "correct": 254,
+          "accuracy": 0.3527777777777778
+        },
+        "per_unseen_class": {
+          "8": {
+            "n": 60,
+            "correct": 26,
+            "accuracy": 0.43333333333333335
+          },
+          "29": {
+            "n": 60,
+            "correct": 16,
+            "accuracy": 0.26666666666666666
+          },
+          "37": {
+            "n": 60,
+            "correct": 60,
+            "accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 11,
+      "method": "fusion_paired",
+      "seen": [
+        1,
+        2,
+        11,
+        23,
+        31,
+        32,
+        36,
+        39,
+        45
+      ],
+      "unseen": [
+        8,
+        29,
+        37
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.19044891700104927,
+        "validation_seen_only": 0.605555534362793,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 98,
+          "accuracy": 0.5444444444444444
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 254,
+          "accuracy": 0.4703703703703704
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 254,
+          "accuracy": 0.3527777777777778
+        },
+        "per_unseen_class": {
+          "8": {
+            "n": 60,
+            "correct": 20,
+            "accuracy": 0.3333333333333333
+          },
+          "29": {
+            "n": 60,
+            "correct": 18,
+            "accuracy": 0.3
+          },
+          "37": {
+            "n": 60,
+            "correct": 60,
+            "accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 23,
+      "method": "fusion_paired",
+      "seen": [
+        1,
+        2,
+        11,
+        23,
+        31,
+        32,
+        36,
+        39,
+        45
+      ],
+      "unseen": [
+        8,
+        29,
+        37
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 60,
+        "seconds": 0.19181066700002702,
+        "validation_seen_only": 0.605555534362793,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 106,
+          "accuracy": 0.5888888888888889
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 263,
+          "accuracy": 0.48703703703703705
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 263,
+          "accuracy": 0.36527777777777776
+        },
+        "per_unseen_class": {
+          "8": {
+            "n": 60,
+            "correct": 25,
+            "accuracy": 0.4166666666666667
+          },
+          "29": {
+            "n": 60,
+            "correct": 21,
+            "accuracy": 0.35
+          },
+          "37": {
+            "n": 60,
+            "correct": 60,
+            "accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "fold": 1,
+      "seed": 37,
+      "method": "fusion_paired",
+      "seen": [
+        1,
+        2,
+        11,
+        23,
+        31,
+        32,
+        36,
+        39,
+        45
+      ],
+      "unseen": [
+        8,
+        29,
+        37
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 100,
+        "seconds": 0.19468500000039057,
+        "validation_seen_only": 0.5972222089767456,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 103,
+          "accuracy": 0.5722222222222222
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 251,
+          "accuracy": 0.4648148148148148
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 1,
+          "accuracy": 0.005555555555555556
+        },
+        "hmean": 0.010979877515310588,
+        "generalized_all": {
+          "n": 720,
+          "correct": 252,
+          "accuracy": 0.35
+        },
+        "per_unseen_class": {
+          "8": {
+            "n": 60,
+            "correct": 25,
+            "accuracy": 0.4166666666666667
+          },
+          "29": {
+            "n": 60,
+            "correct": 18,
+            "accuracy": 0.3
+          },
+          "37": {
+            "n": 60,
+            "correct": 60,
+            "accuracy": 1.0
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 11,
+      "method": "rf_text",
+      "seen": [
+        1,
+        8,
+        11,
+        23,
+        29,
+        31,
+        36,
+        37,
+        39
+      ],
+      "unseen": [
+        2,
+        32,
+        45
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 140,
+        "seconds": 0.1722195840011409,
+        "validation_seen_only": 0.5333333611488342,
+        "trainable_parameters": 125504
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 81,
+          "accuracy": 0.45
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 212,
+          "accuracy": 0.3925925925925926
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 212,
+          "accuracy": 0.29444444444444445
+        },
+        "per_unseen_class": {
+          "2": {
+            "n": 60,
+            "correct": 20,
+            "accuracy": 0.3333333333333333
+          },
+          "32": {
+            "n": 60,
+            "correct": 46,
+            "accuracy": 0.7666666666666667
+          },
+          "45": {
+            "n": 60,
+            "correct": 15,
+            "accuracy": 0.25
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 23,
+      "method": "rf_text",
+      "seen": [
+        1,
+        8,
+        11,
+        23,
+        29,
+        31,
+        36,
+        37,
+        39
+      ],
+      "unseen": [
+        2,
+        32,
+        45
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 40,
+        "seconds": 0.17349962499974936,
+        "validation_seen_only": 0.5805555582046509,
+        "trainable_parameters": 125504
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 80,
+          "accuracy": 0.4444444444444444
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 238,
+          "accuracy": 0.44074074074074077
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 238,
+          "accuracy": 0.33055555555555555
+        },
+        "per_unseen_class": {
+          "2": {
+            "n": 60,
+            "correct": 22,
+            "accuracy": 0.36666666666666664
+          },
+          "32": {
+            "n": 60,
+            "correct": 41,
+            "accuracy": 0.6833333333333333
+          },
+          "45": {
+            "n": 60,
+            "correct": 17,
+            "accuracy": 0.2833333333333333
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 37,
+      "method": "rf_text",
+      "seen": [
+        1,
+        8,
+        11,
+        23,
+        29,
+        31,
+        36,
+        37,
+        39
+      ],
+      "unseen": [
+        2,
+        32,
+        45
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 140,
+        "seconds": 0.17250329200032866,
+        "validation_seen_only": 0.5805555582046509,
+        "trainable_parameters": 125504
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 78,
+          "accuracy": 0.43333333333333335
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 223,
+          "accuracy": 0.412962962962963
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 223,
+          "accuracy": 0.30972222222222223
+        },
+        "per_unseen_class": {
+          "2": {
+            "n": 60,
+            "correct": 13,
+            "accuracy": 0.21666666666666667
+          },
+          "32": {
+            "n": 60,
+            "correct": 40,
+            "accuracy": 0.6666666666666666
+          },
+          "45": {
+            "n": 60,
+            "correct": 25,
+            "accuracy": 0.4166666666666667
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 11,
+      "method": "audio_text",
+      "seen": [
+        1,
+        8,
+        11,
+        23,
+        29,
+        31,
+        36,
+        37,
+        39
+      ],
+      "unseen": [
+        2,
+        32,
+        45
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.17764066699965042,
+        "validation_seen_only": 0.4722222089767456,
+        "trainable_parameters": 197696
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 100,
+          "accuracy": 0.5555555555555556
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 225,
+          "accuracy": 0.4166666666666667
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 1,
+          "accuracy": 0.005555555555555556
+        },
+        "hmean": 0.010964912280701756,
+        "generalized_all": {
+          "n": 720,
+          "correct": 226,
+          "accuracy": 0.3138888888888889
+        },
+        "per_unseen_class": {
+          "2": {
+            "n": 60,
+            "correct": 25,
+            "accuracy": 0.4166666666666667
+          },
+          "32": {
+            "n": 60,
+            "correct": 56,
+            "accuracy": 0.9333333333333333
+          },
+          "45": {
+            "n": 60,
+            "correct": 19,
+            "accuracy": 0.31666666666666665
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 23,
+      "method": "audio_text",
+      "seen": [
+        1,
+        8,
+        11,
+        23,
+        29,
+        31,
+        36,
+        37,
+        39
+      ],
+      "unseen": [
+        2,
+        32,
+        45
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.17832025000097929,
+        "validation_seen_only": 0.46388888359069824,
+        "trainable_parameters": 197696
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 90,
+          "accuracy": 0.5
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 216,
+          "accuracy": 0.4
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 1,
+          "accuracy": 0.005555555555555556
+        },
+        "hmean": 0.010958904109589041,
+        "generalized_all": {
+          "n": 720,
+          "correct": 217,
+          "accuracy": 0.3013888888888889
+        },
+        "per_unseen_class": {
+          "2": {
+            "n": 60,
+            "correct": 24,
+            "accuracy": 0.4
+          },
+          "32": {
+            "n": 60,
+            "correct": 53,
+            "accuracy": 0.8833333333333333
+          },
+          "45": {
+            "n": 60,
+            "correct": 13,
+            "accuracy": 0.21666666666666667
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 37,
+      "method": "audio_text",
+      "seen": [
+        1,
+        8,
+        11,
+        23,
+        29,
+        31,
+        36,
+        37,
+        39
+      ],
+      "unseen": [
+        2,
+        32,
+        45
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.17741862499860872,
+        "validation_seen_only": 0.4694444537162781,
+        "trainable_parameters": 197696
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 91,
+          "accuracy": 0.5055555555555555
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 225,
+          "accuracy": 0.4166666666666667
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 2,
+          "accuracy": 0.011111111111111112
+        },
+        "hmean": 0.021645021645021648,
+        "generalized_all": {
+          "n": 720,
+          "correct": 227,
+          "accuracy": 0.31527777777777777
+        },
+        "per_unseen_class": {
+          "2": {
+            "n": 60,
+            "correct": 19,
+            "accuracy": 0.31666666666666665
+          },
+          "32": {
+            "n": 60,
+            "correct": 57,
+            "accuracy": 0.95
+          },
+          "45": {
+            "n": 60,
+            "correct": 15,
+            "accuracy": 0.25
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 11,
+      "method": "fusion_text",
+      "seen": [
+        1,
+        8,
+        11,
+        23,
+        29,
+        31,
+        36,
+        37,
+        39
+      ],
+      "unseen": [
+        2,
+        32,
+        45
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.18261166699994646,
+        "validation_seen_only": 0.6027777791023254,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 81,
+          "accuracy": 0.45
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 271,
+          "accuracy": 0.5018518518518519
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 271,
+          "accuracy": 0.3763888888888889
+        },
+        "per_unseen_class": {
+          "2": {
+            "n": 60,
+            "correct": 14,
+            "accuracy": 0.23333333333333334
+          },
+          "32": {
+            "n": 60,
+            "correct": 54,
+            "accuracy": 0.9
+          },
+          "45": {
+            "n": 60,
+            "correct": 13,
+            "accuracy": 0.21666666666666667
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 23,
+      "method": "fusion_text",
+      "seen": [
+        1,
+        8,
+        11,
+        23,
+        29,
+        31,
+        36,
+        37,
+        39
+      ],
+      "unseen": [
+        2,
+        32,
+        45
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.17862862499896437,
+        "validation_seen_only": 0.6222222447395325,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 82,
+          "accuracy": 0.45555555555555555
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 255,
+          "accuracy": 0.4722222222222222
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 255,
+          "accuracy": 0.3541666666666667
+        },
+        "per_unseen_class": {
+          "2": {
+            "n": 60,
+            "correct": 20,
+            "accuracy": 0.3333333333333333
+          },
+          "32": {
+            "n": 60,
+            "correct": 39,
+            "accuracy": 0.65
+          },
+          "45": {
+            "n": 60,
+            "correct": 23,
+            "accuracy": 0.38333333333333336
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 37,
+      "method": "fusion_text",
+      "seen": [
+        1,
+        8,
+        11,
+        23,
+        29,
+        31,
+        36,
+        37,
+        39
+      ],
+      "unseen": [
+        2,
+        32,
+        45
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 120,
+        "seconds": 0.18405116599933535,
+        "validation_seen_only": 0.5972222089767456,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 89,
+          "accuracy": 0.49444444444444446
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 253,
+          "accuracy": 0.4685185185185185
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 253,
+          "accuracy": 0.35138888888888886
+        },
+        "per_unseen_class": {
+          "2": {
+            "n": 60,
+            "correct": 17,
+            "accuracy": 0.2833333333333333
+          },
+          "32": {
+            "n": 60,
+            "correct": 49,
+            "accuracy": 0.8166666666666667
+          },
+          "45": {
+            "n": 60,
+            "correct": 23,
+            "accuracy": 0.38333333333333336
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 11,
+      "method": "fusion_shuffled",
+      "seen": [
+        1,
+        8,
+        11,
+        23,
+        29,
+        31,
+        36,
+        37,
+        39
+      ],
+      "unseen": [
+        2,
+        32,
+        45
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.1906398339997395,
+        "validation_seen_only": 0.6111111044883728,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 97,
+          "accuracy": 0.5388888888888889
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 273,
+          "accuracy": 0.5055555555555555
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 273,
+          "accuracy": 0.37916666666666665
+        },
+        "per_unseen_class": {
+          "2": {
+            "n": 60,
+            "correct": 34,
+            "accuracy": 0.5666666666666667
+          },
+          "32": {
+            "n": 60,
+            "correct": 50,
+            "accuracy": 0.8333333333333334
+          },
+          "45": {
+            "n": 60,
+            "correct": 13,
+            "accuracy": 0.21666666666666667
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 23,
+      "method": "fusion_shuffled",
+      "seen": [
+        1,
+        8,
+        11,
+        23,
+        29,
+        31,
+        36,
+        37,
+        39
+      ],
+      "unseen": [
+        2,
+        32,
+        45
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 100,
+        "seconds": 0.1880549580000661,
+        "validation_seen_only": 0.6111111044883728,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 90,
+          "accuracy": 0.5
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 254,
+          "accuracy": 0.4703703703703704
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 254,
+          "accuracy": 0.3527777777777778
+        },
+        "per_unseen_class": {
+          "2": {
+            "n": 60,
+            "correct": 33,
+            "accuracy": 0.55
+          },
+          "32": {
+            "n": 60,
+            "correct": 38,
+            "accuracy": 0.6333333333333333
+          },
+          "45": {
+            "n": 60,
+            "correct": 19,
+            "accuracy": 0.31666666666666665
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 37,
+      "method": "fusion_shuffled",
+      "seen": [
+        1,
+        8,
+        11,
+        23,
+        29,
+        31,
+        36,
+        37,
+        39
+      ],
+      "unseen": [
+        2,
+        32,
+        45
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.19389058299930184,
+        "validation_seen_only": 0.5833333134651184,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 88,
+          "accuracy": 0.4888888888888889
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 257,
+          "accuracy": 0.4759259259259259
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 257,
+          "accuracy": 0.35694444444444445
+        },
+        "per_unseen_class": {
+          "2": {
+            "n": 60,
+            "correct": 23,
+            "accuracy": 0.38333333333333336
+          },
+          "32": {
+            "n": 60,
+            "correct": 38,
+            "accuracy": 0.6333333333333333
+          },
+          "45": {
+            "n": 60,
+            "correct": 27,
+            "accuracy": 0.45
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 11,
+      "method": "fusion_paired",
+      "seen": [
+        1,
+        8,
+        11,
+        23,
+        29,
+        31,
+        36,
+        37,
+        39
+      ],
+      "unseen": [
+        2,
+        32,
+        45
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.1995139160007966,
+        "validation_seen_only": 0.6138888597488403,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 94,
+          "accuracy": 0.5222222222222223
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 269,
+          "accuracy": 0.4981481481481482
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 269,
+          "accuracy": 0.3736111111111111
+        },
+        "per_unseen_class": {
+          "2": {
+            "n": 60,
+            "correct": 36,
+            "accuracy": 0.6
+          },
+          "32": {
+            "n": 60,
+            "correct": 47,
+            "accuracy": 0.7833333333333333
+          },
+          "45": {
+            "n": 60,
+            "correct": 11,
+            "accuracy": 0.18333333333333332
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 23,
+      "method": "fusion_paired",
+      "seen": [
+        1,
+        8,
+        11,
+        23,
+        29,
+        31,
+        36,
+        37,
+        39
+      ],
+      "unseen": [
+        2,
+        32,
+        45
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 120,
+        "seconds": 0.19151049999891256,
+        "validation_seen_only": 0.6111111044883728,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 89,
+          "accuracy": 0.49444444444444446
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 256,
+          "accuracy": 0.4740740740740741
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 256,
+          "accuracy": 0.35555555555555557
+        },
+        "per_unseen_class": {
+          "2": {
+            "n": 60,
+            "correct": 30,
+            "accuracy": 0.5
+          },
+          "32": {
+            "n": 60,
+            "correct": 42,
+            "accuracy": 0.7
+          },
+          "45": {
+            "n": 60,
+            "correct": 17,
+            "accuracy": 0.2833333333333333
+          }
+        }
+      }
+    },
+    {
+      "fold": 2,
+      "seed": 37,
+      "method": "fusion_paired",
+      "seen": [
+        1,
+        8,
+        11,
+        23,
+        29,
+        31,
+        36,
+        37,
+        39
+      ],
+      "unseen": [
+        2,
+        32,
+        45
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.18907266699898173,
+        "validation_seen_only": 0.5833333134651184,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 90,
+          "accuracy": 0.5
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 254,
+          "accuracy": 0.4703703703703704
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 254,
+          "accuracy": 0.3527777777777778
+        },
+        "per_unseen_class": {
+          "2": {
+            "n": 60,
+            "correct": 24,
+            "accuracy": 0.4
+          },
+          "32": {
+            "n": 60,
+            "correct": 38,
+            "accuracy": 0.6333333333333333
+          },
+          "45": {
+            "n": 60,
+            "correct": 28,
+            "accuracy": 0.4666666666666667
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 11,
+      "method": "rf_text",
+      "seen": [
+        2,
+        8,
+        11,
+        29,
+        31,
+        32,
+        37,
+        39,
+        45
+      ],
+      "unseen": [
+        1,
+        23,
+        36
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 120,
+        "seconds": 0.17181920900111436,
+        "validation_seen_only": 0.5027777552604675,
+        "trainable_parameters": 125504
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 96,
+          "accuracy": 0.5333333333333333
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 198,
+          "accuracy": 0.36666666666666664
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 198,
+          "accuracy": 0.275
+        },
+        "per_unseen_class": {
+          "1": {
+            "n": 60,
+            "correct": 28,
+            "accuracy": 0.4666666666666667
+          },
+          "23": {
+            "n": 60,
+            "correct": 11,
+            "accuracy": 0.18333333333333332
+          },
+          "36": {
+            "n": 60,
+            "correct": 57,
+            "accuracy": 0.95
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 23,
+      "method": "rf_text",
+      "seen": [
+        2,
+        8,
+        11,
+        29,
+        31,
+        32,
+        37,
+        39,
+        45
+      ],
+      "unseen": [
+        1,
+        23,
+        36
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 60,
+        "seconds": 0.17940737499884563,
+        "validation_seen_only": 0.5694444179534912,
+        "trainable_parameters": 125504
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 98,
+          "accuracy": 0.5444444444444444
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 214,
+          "accuracy": 0.3962962962962963
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 214,
+          "accuracy": 0.2972222222222222
+        },
+        "per_unseen_class": {
+          "1": {
+            "n": 60,
+            "correct": 30,
+            "accuracy": 0.5
+          },
+          "23": {
+            "n": 60,
+            "correct": 9,
+            "accuracy": 0.15
+          },
+          "36": {
+            "n": 60,
+            "correct": 59,
+            "accuracy": 0.9833333333333333
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 37,
+      "method": "rf_text",
+      "seen": [
+        2,
+        8,
+        11,
+        29,
+        31,
+        32,
+        37,
+        39,
+        45
+      ],
+      "unseen": [
+        1,
+        23,
+        36
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 140,
+        "seconds": 0.17589166600009776,
+        "validation_seen_only": 0.5416666865348816,
+        "trainable_parameters": 125504
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 81,
+          "accuracy": 0.45
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 217,
+          "accuracy": 0.40185185185185185
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 217,
+          "accuracy": 0.3013888888888889
+        },
+        "per_unseen_class": {
+          "1": {
+            "n": 60,
+            "correct": 19,
+            "accuracy": 0.31666666666666665
+          },
+          "23": {
+            "n": 60,
+            "correct": 9,
+            "accuracy": 0.15
+          },
+          "36": {
+            "n": 60,
+            "correct": 53,
+            "accuracy": 0.8833333333333333
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 11,
+      "method": "audio_text",
+      "seen": [
+        2,
+        8,
+        11,
+        29,
+        31,
+        32,
+        37,
+        39,
+        45
+      ],
+      "unseen": [
+        1,
+        23,
+        36
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 20,
+        "seconds": 0.18196650000027148,
+        "validation_seen_only": 0.3722222149372101,
+        "trainable_parameters": 197696
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 97,
+          "accuracy": 0.5388888888888889
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 200,
+          "accuracy": 0.37037037037037035
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 2,
+          "accuracy": 0.011111111111111112
+        },
+        "hmean": 0.021574973031283712,
+        "generalized_all": {
+          "n": 720,
+          "correct": 202,
+          "accuracy": 0.28055555555555556
+        },
+        "per_unseen_class": {
+          "1": {
+            "n": 60,
+            "correct": 18,
+            "accuracy": 0.3
+          },
+          "23": {
+            "n": 60,
+            "correct": 23,
+            "accuracy": 0.38333333333333336
+          },
+          "36": {
+            "n": 60,
+            "correct": 56,
+            "accuracy": 0.9333333333333333
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 23,
+      "method": "audio_text",
+      "seen": [
+        2,
+        8,
+        11,
+        29,
+        31,
+        32,
+        37,
+        39,
+        45
+      ],
+      "unseen": [
+        1,
+        23,
+        36
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 40,
+        "seconds": 0.17863729199962108,
+        "validation_seen_only": 0.375,
+        "trainable_parameters": 197696
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 102,
+          "accuracy": 0.5666666666666667
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 189,
+          "accuracy": 0.35
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 189,
+          "accuracy": 0.2625
+        },
+        "per_unseen_class": {
+          "1": {
+            "n": 60,
+            "correct": 24,
+            "accuracy": 0.4
+          },
+          "23": {
+            "n": 60,
+            "correct": 21,
+            "accuracy": 0.35
+          },
+          "36": {
+            "n": 60,
+            "correct": 57,
+            "accuracy": 0.95
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 37,
+      "method": "audio_text",
+      "seen": [
+        2,
+        8,
+        11,
+        29,
+        31,
+        32,
+        37,
+        39,
+        45
+      ],
+      "unseen": [
+        1,
+        23,
+        36
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 100,
+        "seconds": 0.1757271660007973,
+        "validation_seen_only": 0.36944442987442017,
+        "trainable_parameters": 197696
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 106,
+          "accuracy": 0.5888888888888889
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 204,
+          "accuracy": 0.37777777777777777
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 204,
+          "accuracy": 0.2833333333333333
+        },
+        "per_unseen_class": {
+          "1": {
+            "n": 60,
+            "correct": 34,
+            "accuracy": 0.5666666666666667
+          },
+          "23": {
+            "n": 60,
+            "correct": 20,
+            "accuracy": 0.3333333333333333
+          },
+          "36": {
+            "n": 60,
+            "correct": 52,
+            "accuracy": 0.8666666666666667
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 11,
+      "method": "fusion_text",
+      "seen": [
+        2,
+        8,
+        11,
+        29,
+        31,
+        32,
+        37,
+        39,
+        45
+      ],
+      "unseen": [
+        1,
+        23,
+        36
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.18022641600146017,
+        "validation_seen_only": 0.5555555820465088,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 121,
+          "accuracy": 0.6722222222222223
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 233,
+          "accuracy": 0.43148148148148147
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 233,
+          "accuracy": 0.3236111111111111
+        },
+        "per_unseen_class": {
+          "1": {
+            "n": 60,
+            "correct": 45,
+            "accuracy": 0.75
+          },
+          "23": {
+            "n": 60,
+            "correct": 17,
+            "accuracy": 0.2833333333333333
+          },
+          "36": {
+            "n": 60,
+            "correct": 59,
+            "accuracy": 0.9833333333333333
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 23,
+      "method": "fusion_text",
+      "seen": [
+        2,
+        8,
+        11,
+        29,
+        31,
+        32,
+        37,
+        39,
+        45
+      ],
+      "unseen": [
+        1,
+        23,
+        36
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 60,
+        "seconds": 0.17817325000032724,
+        "validation_seen_only": 0.5416666865348816,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 89,
+          "accuracy": 0.49444444444444446
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 233,
+          "accuracy": 0.43148148148148147
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 233,
+          "accuracy": 0.3236111111111111
+        },
+        "per_unseen_class": {
+          "1": {
+            "n": 60,
+            "correct": 10,
+            "accuracy": 0.16666666666666666
+          },
+          "23": {
+            "n": 60,
+            "correct": 20,
+            "accuracy": 0.3333333333333333
+          },
+          "36": {
+            "n": 60,
+            "correct": 59,
+            "accuracy": 0.9833333333333333
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 37,
+      "method": "fusion_text",
+      "seen": [
+        2,
+        8,
+        11,
+        29,
+        31,
+        32,
+        37,
+        39,
+        45
+      ],
+      "unseen": [
+        1,
+        23,
+        36
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 140,
+        "seconds": 0.1804917919998843,
+        "validation_seen_only": 0.5361111164093018,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 102,
+          "accuracy": 0.5666666666666667
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 247,
+          "accuracy": 0.45740740740740743
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 247,
+          "accuracy": 0.34305555555555556
+        },
+        "per_unseen_class": {
+          "1": {
+            "n": 60,
+            "correct": 31,
+            "accuracy": 0.5166666666666667
+          },
+          "23": {
+            "n": 60,
+            "correct": 13,
+            "accuracy": 0.21666666666666667
+          },
+          "36": {
+            "n": 60,
+            "correct": 58,
+            "accuracy": 0.9666666666666667
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 11,
+      "method": "fusion_shuffled",
+      "seen": [
+        2,
+        8,
+        11,
+        29,
+        31,
+        32,
+        37,
+        39,
+        45
+      ],
+      "unseen": [
+        1,
+        23,
+        36
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 60,
+        "seconds": 0.19418545799999265,
+        "validation_seen_only": 0.5611110925674438,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 102,
+          "accuracy": 0.5666666666666667
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 242,
+          "accuracy": 0.44814814814814813
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 242,
+          "accuracy": 0.33611111111111114
+        },
+        "per_unseen_class": {
+          "1": {
+            "n": 60,
+            "correct": 29,
+            "accuracy": 0.48333333333333334
+          },
+          "23": {
+            "n": 60,
+            "correct": 14,
+            "accuracy": 0.23333333333333334
+          },
+          "36": {
+            "n": 60,
+            "correct": 59,
+            "accuracy": 0.9833333333333333
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 23,
+      "method": "fusion_shuffled",
+      "seen": [
+        2,
+        8,
+        11,
+        29,
+        31,
+        32,
+        37,
+        39,
+        45
+      ],
+      "unseen": [
+        1,
+        23,
+        36
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 60,
+        "seconds": 0.19793487499919138,
+        "validation_seen_only": 0.5472221970558167,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 92,
+          "accuracy": 0.5111111111111111
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 234,
+          "accuracy": 0.43333333333333335
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 234,
+          "accuracy": 0.325
+        },
+        "per_unseen_class": {
+          "1": {
+            "n": 60,
+            "correct": 12,
+            "accuracy": 0.2
+          },
+          "23": {
+            "n": 60,
+            "correct": 21,
+            "accuracy": 0.35
+          },
+          "36": {
+            "n": 60,
+            "correct": 59,
+            "accuracy": 0.9833333333333333
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 37,
+      "method": "fusion_shuffled",
+      "seen": [
+        2,
+        8,
+        11,
+        29,
+        31,
+        32,
+        37,
+        39,
+        45
+      ],
+      "unseen": [
+        1,
+        23,
+        36
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 140,
+        "seconds": 0.19964837500083377,
+        "validation_seen_only": 0.5333333611488342,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 101,
+          "accuracy": 0.5611111111111111
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 247,
+          "accuracy": 0.45740740740740743
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 247,
+          "accuracy": 0.34305555555555556
+        },
+        "per_unseen_class": {
+          "1": {
+            "n": 60,
+            "correct": 29,
+            "accuracy": 0.48333333333333334
+          },
+          "23": {
+            "n": 60,
+            "correct": 14,
+            "accuracy": 0.23333333333333334
+          },
+          "36": {
+            "n": 60,
+            "correct": 58,
+            "accuracy": 0.9666666666666667
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 11,
+      "method": "fusion_paired",
+      "seen": [
+        2,
+        8,
+        11,
+        29,
+        31,
+        32,
+        37,
+        39,
+        45
+      ],
+      "unseen": [
+        1,
+        23,
+        36
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.19333675000052608,
+        "validation_seen_only": 0.5666666626930237,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 131,
+          "accuracy": 0.7277777777777777
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 231,
+          "accuracy": 0.42777777777777776
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 231,
+          "accuracy": 0.32083333333333336
+        },
+        "per_unseen_class": {
+          "1": {
+            "n": 60,
+            "correct": 54,
+            "accuracy": 0.9
+          },
+          "23": {
+            "n": 60,
+            "correct": 21,
+            "accuracy": 0.35
+          },
+          "36": {
+            "n": 60,
+            "correct": 56,
+            "accuracy": 0.9333333333333333
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 23,
+      "method": "fusion_paired",
+      "seen": [
+        2,
+        8,
+        11,
+        29,
+        31,
+        32,
+        37,
+        39,
+        45
+      ],
+      "unseen": [
+        1,
+        23,
+        36
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 60,
+        "seconds": 0.19178404100057378,
+        "validation_seen_only": 0.5472221970558167,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 92,
+          "accuracy": 0.5111111111111111
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 233,
+          "accuracy": 0.43148148148148147
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 233,
+          "accuracy": 0.3236111111111111
+        },
+        "per_unseen_class": {
+          "1": {
+            "n": 60,
+            "correct": 12,
+            "accuracy": 0.2
+          },
+          "23": {
+            "n": 60,
+            "correct": 21,
+            "accuracy": 0.35
+          },
+          "36": {
+            "n": 60,
+            "correct": 59,
+            "accuracy": 0.9833333333333333
+          }
+        }
+      }
+    },
+    {
+      "fold": 3,
+      "seed": 37,
+      "method": "fusion_paired",
+      "seen": [
+        2,
+        8,
+        11,
+        29,
+        31,
+        32,
+        37,
+        39,
+        45
+      ],
+      "unseen": [
+        1,
+        23,
+        36
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 140,
+        "seconds": 0.19556883299992478,
+        "validation_seen_only": 0.5333333611488342,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 102,
+          "accuracy": 0.5666666666666667
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 245,
+          "accuracy": 0.4537037037037037
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 245,
+          "accuracy": 0.3402777777777778
+        },
+        "per_unseen_class": {
+          "1": {
+            "n": 60,
+            "correct": 28,
+            "accuracy": 0.4666666666666667
+          },
+          "23": {
+            "n": 60,
+            "correct": 16,
+            "accuracy": 0.26666666666666666
+          },
+          "36": {
+            "n": 60,
+            "correct": 58,
+            "accuracy": 0.9666666666666667
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 11,
+      "method": "rf_text",
+      "seen": [
+        1,
+        2,
+        8,
+        23,
+        29,
+        32,
+        36,
+        37,
+        45
+      ],
+      "unseen": [
+        11,
+        31,
+        39
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 40,
+        "seconds": 0.17541954100124713,
+        "validation_seen_only": 0.5527777671813965,
+        "trainable_parameters": 125504
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 79,
+          "accuracy": 0.4388888888888889
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 208,
+          "accuracy": 0.3851851851851852
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 1,
+          "accuracy": 0.005555555555555556
+        },
+        "hmean": 0.010953133228014745,
+        "generalized_all": {
+          "n": 720,
+          "correct": 209,
+          "accuracy": 0.2902777777777778
+        },
+        "per_unseen_class": {
+          "11": {
+            "n": 60,
+            "correct": 7,
+            "accuracy": 0.11666666666666667
+          },
+          "31": {
+            "n": 60,
+            "correct": 55,
+            "accuracy": 0.9166666666666666
+          },
+          "39": {
+            "n": 60,
+            "correct": 17,
+            "accuracy": 0.2833333333333333
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 23,
+      "method": "rf_text",
+      "seen": [
+        1,
+        2,
+        8,
+        23,
+        29,
+        32,
+        36,
+        37,
+        45
+      ],
+      "unseen": [
+        11,
+        31,
+        39
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 40,
+        "seconds": 0.17373508400123683,
+        "validation_seen_only": 0.5722222328186035,
+        "trainable_parameters": 125504
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 74,
+          "accuracy": 0.4111111111111111
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 222,
+          "accuracy": 0.4111111111111111
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 1,
+          "accuracy": 0.005555555555555556
+        },
+        "hmean": 0.010962962962962964,
+        "generalized_all": {
+          "n": 720,
+          "correct": 223,
+          "accuracy": 0.30972222222222223
+        },
+        "per_unseen_class": {
+          "11": {
+            "n": 60,
+            "correct": 10,
+            "accuracy": 0.16666666666666666
+          },
+          "31": {
+            "n": 60,
+            "correct": 56,
+            "accuracy": 0.9333333333333333
+          },
+          "39": {
+            "n": 60,
+            "correct": 8,
+            "accuracy": 0.13333333333333333
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 37,
+      "method": "rf_text",
+      "seen": [
+        1,
+        2,
+        8,
+        23,
+        29,
+        32,
+        36,
+        37,
+        45
+      ],
+      "unseen": [
+        11,
+        31,
+        39
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 60,
+        "seconds": 0.179677250000168,
+        "validation_seen_only": 0.5805555582046509,
+        "trainable_parameters": 125504
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 71,
+          "accuracy": 0.39444444444444443
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 222,
+          "accuracy": 0.4111111111111111
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 222,
+          "accuracy": 0.30833333333333335
+        },
+        "per_unseen_class": {
+          "11": {
+            "n": 60,
+            "correct": 8,
+            "accuracy": 0.13333333333333333
+          },
+          "31": {
+            "n": 60,
+            "correct": 54,
+            "accuracy": 0.9
+          },
+          "39": {
+            "n": 60,
+            "correct": 9,
+            "accuracy": 0.15
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 11,
+      "method": "audio_text",
+      "seen": [
+        1,
+        2,
+        8,
+        23,
+        29,
+        32,
+        36,
+        37,
+        45
+      ],
+      "unseen": [
+        11,
+        31,
+        39
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 60,
+        "seconds": 0.18386225000176637,
+        "validation_seen_only": 0.4416666626930237,
+        "trainable_parameters": 197696
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 83,
+          "accuracy": 0.46111111111111114
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 216,
+          "accuracy": 0.4
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 216,
+          "accuracy": 0.3
+        },
+        "per_unseen_class": {
+          "11": {
+            "n": 60,
+            "correct": 15,
+            "accuracy": 0.25
+          },
+          "31": {
+            "n": 60,
+            "correct": 40,
+            "accuracy": 0.6666666666666666
+          },
+          "39": {
+            "n": 60,
+            "correct": 28,
+            "accuracy": 0.4666666666666667
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 23,
+      "method": "audio_text",
+      "seen": [
+        1,
+        2,
+        8,
+        23,
+        29,
+        32,
+        36,
+        37,
+        45
+      ],
+      "unseen": [
+        11,
+        31,
+        39
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.18120766600077332,
+        "validation_seen_only": 0.4611110985279083,
+        "trainable_parameters": 197696
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 70,
+          "accuracy": 0.3888888888888889
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 207,
+          "accuracy": 0.38333333333333336
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 207,
+          "accuracy": 0.2875
+        },
+        "per_unseen_class": {
+          "11": {
+            "n": 60,
+            "correct": 9,
+            "accuracy": 0.15
+          },
+          "31": {
+            "n": 60,
+            "correct": 42,
+            "accuracy": 0.7
+          },
+          "39": {
+            "n": 60,
+            "correct": 19,
+            "accuracy": 0.31666666666666665
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 37,
+      "method": "audio_text",
+      "seen": [
+        1,
+        2,
+        8,
+        23,
+        29,
+        32,
+        36,
+        37,
+        45
+      ],
+      "unseen": [
+        11,
+        31,
+        39
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 60,
+        "seconds": 0.17805795899948862,
+        "validation_seen_only": 0.46666666865348816,
+        "trainable_parameters": 197696
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 73,
+          "accuracy": 0.40555555555555556
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 201,
+          "accuracy": 0.37222222222222223
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 201,
+          "accuracy": 0.2791666666666667
+        },
+        "per_unseen_class": {
+          "11": {
+            "n": 60,
+            "correct": 12,
+            "accuracy": 0.2
+          },
+          "31": {
+            "n": 60,
+            "correct": 41,
+            "accuracy": 0.6833333333333333
+          },
+          "39": {
+            "n": 60,
+            "correct": 20,
+            "accuracy": 0.3333333333333333
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 11,
+      "method": "fusion_text",
+      "seen": [
+        1,
+        2,
+        8,
+        23,
+        29,
+        32,
+        36,
+        37,
+        45
+      ],
+      "unseen": [
+        11,
+        31,
+        39
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.18157412499931525,
+        "validation_seen_only": 0.6222222447395325,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 65,
+          "accuracy": 0.3611111111111111
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 251,
+          "accuracy": 0.4648148148148148
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 251,
+          "accuracy": 0.3486111111111111
+        },
+        "per_unseen_class": {
+          "11": {
+            "n": 60,
+            "correct": 10,
+            "accuracy": 0.16666666666666666
+          },
+          "31": {
+            "n": 60,
+            "correct": 48,
+            "accuracy": 0.8
+          },
+          "39": {
+            "n": 60,
+            "correct": 7,
+            "accuracy": 0.11666666666666667
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 23,
+      "method": "fusion_text",
+      "seen": [
+        1,
+        2,
+        8,
+        23,
+        29,
+        32,
+        36,
+        37,
+        45
+      ],
+      "unseen": [
+        11,
+        31,
+        39
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.17950924999968265,
+        "validation_seen_only": 0.6222222447395325,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 68,
+          "accuracy": 0.37777777777777777
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 248,
+          "accuracy": 0.45925925925925926
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 248,
+          "accuracy": 0.34444444444444444
+        },
+        "per_unseen_class": {
+          "11": {
+            "n": 60,
+            "correct": 13,
+            "accuracy": 0.21666666666666667
+          },
+          "31": {
+            "n": 60,
+            "correct": 46,
+            "accuracy": 0.7666666666666667
+          },
+          "39": {
+            "n": 60,
+            "correct": 9,
+            "accuracy": 0.15
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 37,
+      "method": "fusion_text",
+      "seen": [
+        1,
+        2,
+        8,
+        23,
+        29,
+        32,
+        36,
+        37,
+        45
+      ],
+      "unseen": [
+        11,
+        31,
+        39
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 100,
+        "seconds": 0.18109929199999897,
+        "validation_seen_only": 0.6194444298744202,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 66,
+          "accuracy": 0.36666666666666664
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 244,
+          "accuracy": 0.45185185185185184
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 1,
+          "accuracy": 0.005555555555555556
+        },
+        "hmean": 0.0109761583445794,
+        "generalized_all": {
+          "n": 720,
+          "correct": 245,
+          "accuracy": 0.3402777777777778
+        },
+        "per_unseen_class": {
+          "11": {
+            "n": 60,
+            "correct": 11,
+            "accuracy": 0.18333333333333332
+          },
+          "31": {
+            "n": 60,
+            "correct": 47,
+            "accuracy": 0.7833333333333333
+          },
+          "39": {
+            "n": 60,
+            "correct": 8,
+            "accuracy": 0.13333333333333333
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 11,
+      "method": "fusion_shuffled",
+      "seen": [
+        1,
+        2,
+        8,
+        23,
+        29,
+        32,
+        36,
+        37,
+        45
+      ],
+      "unseen": [
+        11,
+        31,
+        39
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.1969678749992454,
+        "validation_seen_only": 0.6499999761581421,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 61,
+          "accuracy": 0.3388888888888889
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 257,
+          "accuracy": 0.4759259259259259
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "hmean": 0.0,
+        "generalized_all": {
+          "n": 720,
+          "correct": 257,
+          "accuracy": 0.35694444444444445
+        },
+        "per_unseen_class": {
+          "11": {
+            "n": 60,
+            "correct": 5,
+            "accuracy": 0.08333333333333333
+          },
+          "31": {
+            "n": 60,
+            "correct": 45,
+            "accuracy": 0.75
+          },
+          "39": {
+            "n": 60,
+            "correct": 11,
+            "accuracy": 0.18333333333333332
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 23,
+      "method": "fusion_shuffled",
+      "seen": [
+        1,
+        2,
+        8,
+        23,
+        29,
+        32,
+        36,
+        37,
+        45
+      ],
+      "unseen": [
+        11,
+        31,
+        39
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.1976447079996433,
+        "validation_seen_only": 0.6222222447395325,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 63,
+          "accuracy": 0.35
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 251,
+          "accuracy": 0.4648148148148148
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 1,
+          "accuracy": 0.005555555555555556
+        },
+        "hmean": 0.010979877515310588,
+        "generalized_all": {
+          "n": 720,
+          "correct": 252,
+          "accuracy": 0.35
+        },
+        "per_unseen_class": {
+          "11": {
+            "n": 60,
+            "correct": 7,
+            "accuracy": 0.11666666666666667
+          },
+          "31": {
+            "n": 60,
+            "correct": 44,
+            "accuracy": 0.7333333333333333
+          },
+          "39": {
+            "n": 60,
+            "correct": 12,
+            "accuracy": 0.2
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 37,
+      "method": "fusion_shuffled",
+      "seen": [
+        1,
+        2,
+        8,
+        23,
+        29,
+        32,
+        36,
+        37,
+        45
+      ],
+      "unseen": [
+        11,
+        31,
+        39
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 60,
+        "seconds": 0.1939454579987796,
+        "validation_seen_only": 0.6333333253860474,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 63,
+          "accuracy": 0.35
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 253,
+          "accuracy": 0.4685185185185185
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 1,
+          "accuracy": 0.005555555555555556
+        },
+        "hmean": 0.010980902777777779,
+        "generalized_all": {
+          "n": 720,
+          "correct": 254,
+          "accuracy": 0.3527777777777778
+        },
+        "per_unseen_class": {
+          "11": {
+            "n": 60,
+            "correct": 5,
+            "accuracy": 0.08333333333333333
+          },
+          "31": {
+            "n": 60,
+            "correct": 47,
+            "accuracy": 0.7833333333333333
+          },
+          "39": {
+            "n": 60,
+            "correct": 11,
+            "accuracy": 0.18333333333333332
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 11,
+      "method": "fusion_paired",
+      "seen": [
+        1,
+        2,
+        8,
+        23,
+        29,
+        32,
+        36,
+        37,
+        45
+      ],
+      "unseen": [
+        11,
+        31,
+        39
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.19439970899838954,
+        "validation_seen_only": 0.6527777910232544,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 60,
+          "accuracy": 0.3333333333333333
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 256,
+          "accuracy": 0.4740740740740741
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 1,
+          "accuracy": 0.005555555555555556
+        },
+        "hmean": 0.010982410982410984,
+        "generalized_all": {
+          "n": 720,
+          "correct": 257,
+          "accuracy": 0.35694444444444445
+        },
+        "per_unseen_class": {
+          "11": {
+            "n": 60,
+            "correct": 4,
+            "accuracy": 0.06666666666666667
+          },
+          "31": {
+            "n": 60,
+            "correct": 45,
+            "accuracy": 0.75
+          },
+          "39": {
+            "n": 60,
+            "correct": 11,
+            "accuracy": 0.18333333333333332
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 23,
+      "method": "fusion_paired",
+      "seen": [
+        1,
+        2,
+        8,
+        23,
+        29,
+        32,
+        36,
+        37,
+        45
+      ],
+      "unseen": [
+        11,
+        31,
+        39
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 80,
+        "seconds": 0.19189899999946647,
+        "validation_seen_only": 0.6166666746139526,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 63,
+          "accuracy": 0.35
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 251,
+          "accuracy": 0.4648148148148148
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 1,
+          "accuracy": 0.005555555555555556
+        },
+        "hmean": 0.010979877515310588,
+        "generalized_all": {
+          "n": 720,
+          "correct": 252,
+          "accuracy": 0.35
+        },
+        "per_unseen_class": {
+          "11": {
+            "n": 60,
+            "correct": 7,
+            "accuracy": 0.11666666666666667
+          },
+          "31": {
+            "n": 60,
+            "correct": 44,
+            "accuracy": 0.7333333333333333
+          },
+          "39": {
+            "n": 60,
+            "correct": 12,
+            "accuracy": 0.2
+          }
+        }
+      }
+    },
+    {
+      "fold": 4,
+      "seed": 37,
+      "method": "fusion_paired",
+      "seen": [
+        1,
+        2,
+        8,
+        23,
+        29,
+        32,
+        36,
+        37,
+        45
+      ],
+      "unseen": [
+        11,
+        31,
+        39
+      ],
+      "matched_train_windows": 450,
+      "validation_windows": 360,
+      "fit": {
+        "steps": 140,
+        "checkpoint_step": 60,
+        "seconds": 0.19159345900152402,
+        "validation_seen_only": 0.6333333253860474,
+        "trainable_parameters": 223808
+      },
+      "test": {
+        "unseen_only": {
+          "n": 180,
+          "correct": 62,
+          "accuracy": 0.34444444444444444
+        },
+        "generalized_seen": {
+          "n": 540,
+          "correct": 252,
+          "accuracy": 0.4666666666666667
+        },
+        "generalized_unseen": {
+          "n": 180,
+          "correct": 1,
+          "accuracy": 0.005555555555555556
+        },
+        "hmean": 0.010980392156862745,
+        "generalized_all": {
+          "n": 720,
+          "correct": 253,
+          "accuracy": 0.35138888888888886
+        },
+        "per_unseen_class": {
+          "11": {
+            "n": 60,
+            "correct": 4,
+            "accuracy": 0.06666666666666667
+          },
+          "31": {
+            "n": 60,
+            "correct": 47,
+            "accuracy": 0.7833333333333333
+          },
+          "39": {
+            "n": 60,
+            "correct": 11,
+            "accuracy": 0.18333333333333332
+          }
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "rf_text": {
+      "unseen_only": {
+        "mean": 0.476388888888889,
+        "sd": 0.05988789564589308,
+        "count": 12
+      },
+      "generalized_seen": {
+        "mean": 0.4077160493827161,
+        "sd": 0.0217089048900092,
+        "count": 12
+      },
+      "generalized_unseen": {
+        "mean": 0.000925925925925926,
+        "sd": 0.0021624970671153417,
+        "count": 12
+      },
+      "generalized_all": {
+        "mean": 0.3060185185185185,
+        "sd": 0.01617903364903742,
+        "count": 12
+      },
+      "hmean": {
+        "mean": 0.0018263413492481423,
+        "sd": 0.004265414951041544,
+        "count": 12
+      },
+      "train_seconds": {
+        "mean": 0.2362057780004155,
+        "sd": 0.210802785944341,
+        "count": 12
+      },
+      "per_fold_unseen": {
+        "1": {
+          "mean": 0.5388888888888889,
+          "sd": 0.040061680838488795,
+          "count": 3
+        },
+        "2": {
+          "mean": 0.4425925925925926,
+          "sd": 0.008486251286955253,
+          "count": 3
+        },
+        "3": {
+          "mean": 0.5092592592592592,
+          "sd": 0.05161985135098648,
+          "count": 3
+        },
+        "4": {
+          "mean": 0.4148148148148148,
+          "sd": 0.022452510468485454,
+          "count": 3
+        }
+      }
+    },
+    "audio_text": {
+      "unseen_only": {
+        "mean": 0.5041666666666668,
+        "sd": 0.0610938910540996,
+        "count": 12
+      },
+      "generalized_seen": {
+        "mean": 0.3932098765432099,
+        "sd": 0.021987159316137227,
+        "count": 12
+      },
+      "generalized_unseen": {
+        "mean": 0.002777777777777778,
+        "sd": 0.004431800195652587,
+        "count": 12
+      },
+      "generalized_all": {
+        "mean": 0.29560185185185184,
+        "sd": 0.016706951874228774,
+        "count": 12
+      },
+      "hmean": {
+        "mean": 0.005428650922216346,
+        "sd": 0.008637499079843984,
+        "count": 12
+      },
+      "train_seconds": {
+        "mean": 0.18238212858356442,
+        "sd": 0.010388638413990637,
+        "count": 12
+      },
+      "per_fold_unseen": {
+        "1": {
+          "mean": 0.512962962962963,
+          "sd": 0.022452510468485454,
+          "count": 3
+        },
+        "2": {
+          "mean": 0.5203703703703704,
+          "sd": 0.030597614151589476,
+          "count": 3
+        },
+        "3": {
+          "mean": 0.5648148148148149,
+          "sd": 0.025051387515682765,
+          "count": 3
+        },
+        "4": {
+          "mean": 0.4185185185185185,
+          "sd": 0.037815884919744705,
+          "count": 3
+        }
+      }
+    },
+    "fusion_text": {
+      "unseen_only": {
+        "mean": 0.5092592592592592,
+        "sd": 0.11111952830070776,
+        "count": 12
+      },
+      "generalized_seen": {
+        "mean": 0.4603395061728394,
+        "sd": 0.020491807196977848,
+        "count": 12
+      },
+      "generalized_unseen": {
+        "mean": 0.000462962962962963,
+        "sd": 0.0016037507477489605,
+        "count": 12
+      },
+      "generalized_all": {
+        "mean": 0.3453703703703704,
+        "sd": 0.015321715210027207,
+        "count": 12
+      },
+      "hmean": {
+        "mean": 0.0009146798620482833,
+        "sd": 0.0031685439874554367,
+        "count": 12
+      },
+      "train_seconds": {
+        "mean": 0.18505598266650244,
+        "sd": 0.015489062654058406,
+        "count": 12
+      },
+      "per_fold_unseen": {
+        "1": {
+          "mean": 0.6240740740740741,
+          "sd": 0.0032075014954979094,
+          "count": 3
+        },
+        "2": {
+          "mean": 0.4666666666666666,
+          "sd": 0.02421610524189264,
+          "count": 3
+        },
+        "3": {
+          "mean": 0.5777777777777778,
+          "sd": 0.08940820521906158,
+          "count": 3
+        },
+        "4": {
+          "mean": 0.3685185185185185,
+          "sd": 0.00848625128695526,
+          "count": 3
+        }
+      }
+    },
+    "fusion_shuffled": {
+      "unseen_only": {
+        "mean": 0.49166666666666653,
+        "sd": 0.09240216107587909,
+        "count": 12
+      },
+      "generalized_seen": {
+        "mean": 0.46913580246913583,
+        "sd": 0.018201552245234752,
+        "count": 12
+      },
+      "generalized_unseen": {
+        "mean": 0.001388888888888889,
+        "sd": 0.00251259453814803,
+        "count": 12
+      },
+      "generalized_all": {
+        "mean": 0.3521990740740741,
+        "sd": 0.013627056385418964,
+        "count": 12
+      },
+      "hmean": {
+        "mean": 0.002745140255905512,
+        "sd": 0.004966145584089817,
+        "count": 12
+      },
+      "train_seconds": {
+        "mean": 0.19519323249960507,
+        "sd": 0.003918065699320758,
+        "count": 12
+      },
+      "per_fold_unseen": {
+        "1": {
+          "mean": 0.5648148148148148,
+          "sd": 0.02505138751568277,
+          "count": 3
+        },
+        "2": {
+          "mean": 0.5092592592592592,
+          "sd": 0.026254531256958927,
+          "count": 3
+        },
+        "3": {
+          "mean": 0.5462962962962963,
+          "sd": 0.030597614151589476,
+          "count": 3
+        },
+        "4": {
+          "mean": 0.34629629629629627,
+          "sd": 0.00641500299099582,
+          "count": 3
+        }
+      }
+    },
+    "fusion_paired": {
+      "unseen_only": {
+        "mean": 0.5046296296296295,
+        "sd": 0.11532011108627256,
+        "count": 12
+      },
+      "generalized_seen": {
+        "mean": 0.4652777777777777,
+        "sd": 0.02010269494205091,
+        "count": 12
+      },
+      "generalized_unseen": {
+        "mean": 0.001851851851851852,
+        "sd": 0.0027353664662073942,
+        "count": 12
+      },
+      "generalized_all": {
+        "mean": 0.3494212962962963,
+        "sd": 0.015150506770597172,
+        "count": 12
+      },
+      "hmean": {
+        "mean": 0.003660213180824575,
+        "sd": 0.005406493209419887,
+        "count": 12
+      },
+      "train_seconds": {
+        "mean": 0.1929686215833802,
+        "sd": 0.0027660968120056494,
+        "count": 12
+      },
+      "per_fold_unseen": {
+        "1": {
+          "mean": 0.5685185185185185,
+          "sd": 0.022452510468485478,
+          "count": 3
+        },
+        "2": {
+          "mean": 0.5055555555555555,
+          "sd": 0.014698618394803293,
+          "count": 3
+        },
+        "3": {
+          "mean": 0.6018518518518519,
+          "sd": 0.11253714521658145,
+          "count": 3
+        },
+        "4": {
+          "mean": 0.34259259259259256,
+          "sd": 0.00848625128695526,
+          "count": 3
+        }
+      }
+    }
+  },
+  "random_unseen_only": 0.3333333333333333,
+  "generalized_label_count": 12
+}

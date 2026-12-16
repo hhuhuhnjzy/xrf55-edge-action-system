@@ -1,0 +1,2784 @@
+{
+  "environment": {
+    "device": "mps",
+    "torch": "2.11.0",
+    "os": "27.2.1",
+    "architecture": "arm64",
+    "python": "3.12.16",
+    "cpu_fallback": "0",
+    "gpu": "Apple M5 Pro",
+    "gpu_cores": 20
+  },
+  "seeds": [
+    11,
+    23,
+    37
+  ],
+  "stages": [
+    [
+      31,
+      32,
+      36,
+      39,
+      1,
+      11
+    ],
+    [
+      23,
+      29,
+      8
+    ],
+    [
+      37,
+      45,
+      2
+    ]
+  ],
+  "base_steps": 140,
+  "update_steps": 100,
+  "per_class_budget": 10,
+  "batch_size": 64,
+  "records": [
+    {
+      "seed": 11,
+      "mode": "shared_base",
+      "stage": 1,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11
+      ],
+      "training_fit": {
+        "validation_accuracy": 0.625,
+        "checkpoint_step": 140,
+        "elapsed_seconds": 1.6855856670008507
+      },
+      "results": {
+        "overall": {
+          "n": 360,
+          "correct": 202,
+          "accuracy": 0.5611111111111111
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 25,
+            "accuracy": 0.4166666666666667
+          },
+          "11": {
+            "n": 60,
+            "correct": 24,
+            "accuracy": 0.4
+          },
+          "31": {
+            "n": 60,
+            "correct": 38,
+            "accuracy": 0.6333333333333333
+          },
+          "32": {
+            "n": 60,
+            "correct": 14,
+            "accuracy": 0.23333333333333334
+          },
+          "36": {
+            "n": 60,
+            "correct": 56,
+            "accuracy": 0.9333333333333333
+          },
+          "39": {
+            "n": 60,
+            "correct": 45,
+            "accuracy": 0.75
+          }
+        },
+        "old": null,
+        "new": null
+      }
+    },
+    {
+      "seed": 11,
+      "mode": "new_only",
+      "stage": 2,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8
+      ],
+      "old_replay_windows": 0,
+      "available_training_windows": 360,
+      "training_fit": {
+        "validation_accuracy": 0.2944444417953491,
+        "checkpoint_step": 100,
+        "elapsed_seconds": 0.1781402500000695
+      },
+      "results": {
+        "overall": {
+          "n": 540,
+          "correct": 123,
+          "accuracy": 0.22777777777777777
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "8": {
+            "n": 60,
+            "correct": 42,
+            "accuracy": 0.7
+          },
+          "11": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "23": {
+            "n": 60,
+            "correct": 52,
+            "accuracy": 0.8666666666666667
+          },
+          "29": {
+            "n": 60,
+            "correct": 29,
+            "accuracy": 0.48333333333333334
+          },
+          "31": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "32": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "36": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "39": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          }
+        },
+        "old": {
+          "n": 360,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "new": {
+          "n": 180,
+          "correct": 123,
+          "accuracy": 0.6833333333333333
+        }
+      },
+      "forgetting": 0.561111111111111
+    },
+    {
+      "seed": 11,
+      "mode": "replay",
+      "stage": 2,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8
+      ],
+      "old_replay_windows": 60,
+      "available_training_windows": 420,
+      "training_fit": {
+        "validation_accuracy": 0.5527777671813965,
+        "checkpoint_step": 80,
+        "elapsed_seconds": 0.07939266699941072
+      },
+      "results": {
+        "overall": {
+          "n": 540,
+          "correct": 259,
+          "accuracy": 0.47962962962962963
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 11,
+            "accuracy": 0.18333333333333332
+          },
+          "8": {
+            "n": 60,
+            "correct": 36,
+            "accuracy": 0.6
+          },
+          "11": {
+            "n": 60,
+            "correct": 26,
+            "accuracy": 0.43333333333333335
+          },
+          "23": {
+            "n": 60,
+            "correct": 44,
+            "accuracy": 0.7333333333333333
+          },
+          "29": {
+            "n": 60,
+            "correct": 35,
+            "accuracy": 0.5833333333333334
+          },
+          "31": {
+            "n": 60,
+            "correct": 11,
+            "accuracy": 0.18333333333333332
+          },
+          "32": {
+            "n": 60,
+            "correct": 12,
+            "accuracy": 0.2
+          },
+          "36": {
+            "n": 60,
+            "correct": 44,
+            "accuracy": 0.7333333333333333
+          },
+          "39": {
+            "n": 60,
+            "correct": 40,
+            "accuracy": 0.6666666666666666
+          }
+        },
+        "old": {
+          "n": 360,
+          "correct": 144,
+          "accuracy": 0.4
+        },
+        "new": {
+          "n": 180,
+          "correct": 115,
+          "accuracy": 0.6388888888888888
+        }
+      },
+      "forgetting": 0.16111111111111112
+    },
+    {
+      "seed": 11,
+      "mode": "replay_kd",
+      "stage": 2,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8
+      ],
+      "old_replay_windows": 60,
+      "available_training_windows": 420,
+      "training_fit": {
+        "validation_accuracy": 0.5472221970558167,
+        "checkpoint_step": 60,
+        "elapsed_seconds": 0.20552720799969393
+      },
+      "results": {
+        "overall": {
+          "n": 540,
+          "correct": 259,
+          "accuracy": 0.47962962962962963
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 8,
+            "accuracy": 0.13333333333333333
+          },
+          "8": {
+            "n": 60,
+            "correct": 34,
+            "accuracy": 0.5666666666666667
+          },
+          "11": {
+            "n": 60,
+            "correct": 22,
+            "accuracy": 0.36666666666666664
+          },
+          "23": {
+            "n": 60,
+            "correct": 49,
+            "accuracy": 0.8166666666666667
+          },
+          "29": {
+            "n": 60,
+            "correct": 25,
+            "accuracy": 0.4166666666666667
+          },
+          "31": {
+            "n": 60,
+            "correct": 18,
+            "accuracy": 0.3
+          },
+          "32": {
+            "n": 60,
+            "correct": 15,
+            "accuracy": 0.25
+          },
+          "36": {
+            "n": 60,
+            "correct": 44,
+            "accuracy": 0.7333333333333333
+          },
+          "39": {
+            "n": 60,
+            "correct": 44,
+            "accuracy": 0.7333333333333333
+          }
+        },
+        "old": {
+          "n": 360,
+          "correct": 151,
+          "accuracy": 0.41944444444444445
+        },
+        "new": {
+          "n": 180,
+          "correct": 108,
+          "accuracy": 0.6
+        }
+      },
+      "forgetting": 0.1416666666666667
+    },
+    {
+      "seed": 11,
+      "mode": "joint",
+      "stage": 2,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8
+      ],
+      "old_replay_windows": 0,
+      "available_training_windows": 1080,
+      "training_fit": {
+        "validation_accuracy": 0.5777778029441833,
+        "checkpoint_step": 80,
+        "elapsed_seconds": 0.07945079199998872
+      },
+      "results": {
+        "overall": {
+          "n": 540,
+          "correct": 261,
+          "accuracy": 0.48333333333333334
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 13,
+            "accuracy": 0.21666666666666667
+          },
+          "8": {
+            "n": 60,
+            "correct": 34,
+            "accuracy": 0.5666666666666667
+          },
+          "11": {
+            "n": 60,
+            "correct": 24,
+            "accuracy": 0.4
+          },
+          "23": {
+            "n": 60,
+            "correct": 27,
+            "accuracy": 0.45
+          },
+          "29": {
+            "n": 60,
+            "correct": 19,
+            "accuracy": 0.31666666666666665
+          },
+          "31": {
+            "n": 60,
+            "correct": 25,
+            "accuracy": 0.4166666666666667
+          },
+          "32": {
+            "n": 60,
+            "correct": 15,
+            "accuracy": 0.25
+          },
+          "36": {
+            "n": 60,
+            "correct": 57,
+            "accuracy": 0.95
+          },
+          "39": {
+            "n": 60,
+            "correct": 47,
+            "accuracy": 0.7833333333333333
+          }
+        },
+        "old": {
+          "n": 360,
+          "correct": 181,
+          "accuracy": 0.5027777777777778
+        },
+        "new": {
+          "n": 180,
+          "correct": 80,
+          "accuracy": 0.4444444444444444
+        }
+      },
+      "forgetting": 0.05833333333333334
+    },
+    {
+      "seed": 11,
+      "mode": "new_only",
+      "stage": 3,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8,
+        37,
+        45,
+        2
+      ],
+      "old_replay_windows": 0,
+      "available_training_windows": 360,
+      "training_fit": {
+        "validation_accuracy": 0.17291666567325592,
+        "checkpoint_step": 20,
+        "elapsed_seconds": 0.20154808400002366
+      },
+      "results": {
+        "overall": {
+          "n": 720,
+          "correct": 115,
+          "accuracy": 0.1597222222222222
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "2": {
+            "n": 60,
+            "correct": 16,
+            "accuracy": 0.26666666666666666
+          },
+          "8": {
+            "n": 60,
+            "correct": 4,
+            "accuracy": 0.06666666666666667
+          },
+          "11": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "23": {
+            "n": 60,
+            "correct": 5,
+            "accuracy": 0.08333333333333333
+          },
+          "29": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "31": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "32": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "36": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "37": {
+            "n": 60,
+            "correct": 60,
+            "accuracy": 1.0
+          },
+          "39": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "45": {
+            "n": 60,
+            "correct": 30,
+            "accuracy": 0.5
+          }
+        },
+        "old": {
+          "n": 540,
+          "correct": 9,
+          "accuracy": 0.016666666666666666
+        },
+        "new": {
+          "n": 180,
+          "correct": 106,
+          "accuracy": 0.5888888888888889
+        }
+      },
+      "forgetting": 0.585185185185185
+    },
+    {
+      "seed": 11,
+      "mode": "replay",
+      "stage": 3,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8,
+        37,
+        45,
+        2
+      ],
+      "old_replay_windows": 90,
+      "available_training_windows": 450,
+      "training_fit": {
+        "validation_accuracy": 0.35624998807907104,
+        "checkpoint_step": 100,
+        "elapsed_seconds": 0.08350137500019628
+      },
+      "results": {
+        "overall": {
+          "n": 720,
+          "correct": 190,
+          "accuracy": 0.2638888888888889
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 5,
+            "accuracy": 0.08333333333333333
+          },
+          "2": {
+            "n": 60,
+            "correct": 11,
+            "accuracy": 0.18333333333333332
+          },
+          "8": {
+            "n": 60,
+            "correct": 19,
+            "accuracy": 0.31666666666666665
+          },
+          "11": {
+            "n": 60,
+            "correct": 10,
+            "accuracy": 0.16666666666666666
+          },
+          "23": {
+            "n": 60,
+            "correct": 19,
+            "accuracy": 0.31666666666666665
+          },
+          "29": {
+            "n": 60,
+            "correct": 2,
+            "accuracy": 0.03333333333333333
+          },
+          "31": {
+            "n": 60,
+            "correct": 2,
+            "accuracy": 0.03333333333333333
+          },
+          "32": {
+            "n": 60,
+            "correct": 4,
+            "accuracy": 0.06666666666666667
+          },
+          "36": {
+            "n": 60,
+            "correct": 15,
+            "accuracy": 0.25
+          },
+          "37": {
+            "n": 60,
+            "correct": 50,
+            "accuracy": 0.8333333333333334
+          },
+          "39": {
+            "n": 60,
+            "correct": 31,
+            "accuracy": 0.5166666666666667
+          },
+          "45": {
+            "n": 60,
+            "correct": 22,
+            "accuracy": 0.36666666666666664
+          }
+        },
+        "old": {
+          "n": 540,
+          "correct": 107,
+          "accuracy": 0.19814814814814816
+        },
+        "new": {
+          "n": 180,
+          "correct": 83,
+          "accuracy": 0.46111111111111114
+        }
+      },
+      "forgetting": 0.3925925925925926
+    },
+    {
+      "seed": 11,
+      "mode": "replay_kd",
+      "stage": 3,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8,
+        37,
+        45,
+        2
+      ],
+      "old_replay_windows": 90,
+      "available_training_windows": 450,
+      "training_fit": {
+        "validation_accuracy": 0.37708333134651184,
+        "checkpoint_step": 60,
+        "elapsed_seconds": 0.11813254200023948
+      },
+      "results": {
+        "overall": {
+          "n": 720,
+          "correct": 191,
+          "accuracy": 0.2652777777777778
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 7,
+            "accuracy": 0.11666666666666667
+          },
+          "2": {
+            "n": 60,
+            "correct": 11,
+            "accuracy": 0.18333333333333332
+          },
+          "8": {
+            "n": 60,
+            "correct": 23,
+            "accuracy": 0.38333333333333336
+          },
+          "11": {
+            "n": 60,
+            "correct": 16,
+            "accuracy": 0.26666666666666666
+          },
+          "23": {
+            "n": 60,
+            "correct": 21,
+            "accuracy": 0.35
+          },
+          "29": {
+            "n": 60,
+            "correct": 4,
+            "accuracy": 0.06666666666666667
+          },
+          "31": {
+            "n": 60,
+            "correct": 2,
+            "accuracy": 0.03333333333333333
+          },
+          "32": {
+            "n": 60,
+            "correct": 4,
+            "accuracy": 0.06666666666666667
+          },
+          "36": {
+            "n": 60,
+            "correct": 12,
+            "accuracy": 0.2
+          },
+          "37": {
+            "n": 60,
+            "correct": 48,
+            "accuracy": 0.8
+          },
+          "39": {
+            "n": 60,
+            "correct": 27,
+            "accuracy": 0.45
+          },
+          "45": {
+            "n": 60,
+            "correct": 16,
+            "accuracy": 0.26666666666666666
+          }
+        },
+        "old": {
+          "n": 540,
+          "correct": 116,
+          "accuracy": 0.21481481481481482
+        },
+        "new": {
+          "n": 180,
+          "correct": 75,
+          "accuracy": 0.4166666666666667
+        }
+      },
+      "forgetting": 0.3611111111111111
+    },
+    {
+      "seed": 11,
+      "mode": "joint",
+      "stage": 3,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8,
+        37,
+        45,
+        2
+      ],
+      "old_replay_windows": 0,
+      "available_training_windows": 1440,
+      "training_fit": {
+        "validation_accuracy": 0.4375,
+        "checkpoint_step": 80,
+        "elapsed_seconds": 0.07922641699951782
+      },
+      "results": {
+        "overall": {
+          "n": 720,
+          "correct": 250,
+          "accuracy": 0.3472222222222222
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 15,
+            "accuracy": 0.25
+          },
+          "2": {
+            "n": 60,
+            "correct": 9,
+            "accuracy": 0.15
+          },
+          "8": {
+            "n": 60,
+            "correct": 28,
+            "accuracy": 0.4666666666666667
+          },
+          "11": {
+            "n": 60,
+            "correct": 33,
+            "accuracy": 0.55
+          },
+          "23": {
+            "n": 60,
+            "correct": 30,
+            "accuracy": 0.5
+          },
+          "29": {
+            "n": 60,
+            "correct": 10,
+            "accuracy": 0.16666666666666666
+          },
+          "31": {
+            "n": 60,
+            "correct": 1,
+            "accuracy": 0.016666666666666666
+          },
+          "32": {
+            "n": 60,
+            "correct": 13,
+            "accuracy": 0.21666666666666667
+          },
+          "36": {
+            "n": 60,
+            "correct": 51,
+            "accuracy": 0.85
+          },
+          "37": {
+            "n": 60,
+            "correct": 6,
+            "accuracy": 0.1
+          },
+          "39": {
+            "n": 60,
+            "correct": 48,
+            "accuracy": 0.8
+          },
+          "45": {
+            "n": 60,
+            "correct": 6,
+            "accuracy": 0.1
+          }
+        },
+        "old": {
+          "n": 540,
+          "correct": 229,
+          "accuracy": 0.42407407407407405
+        },
+        "new": {
+          "n": 180,
+          "correct": 21,
+          "accuracy": 0.11666666666666667
+        }
+      },
+      "forgetting": 0.10555555555555554
+    },
+    {
+      "seed": 23,
+      "mode": "shared_base",
+      "stage": 1,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11
+      ],
+      "training_fit": {
+        "validation_accuracy": 0.5916666388511658,
+        "checkpoint_step": 80,
+        "elapsed_seconds": 0.11112258300090616
+      },
+      "results": {
+        "overall": {
+          "n": 360,
+          "correct": 178,
+          "accuracy": 0.49444444444444446
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 15,
+            "accuracy": 0.25
+          },
+          "11": {
+            "n": 60,
+            "correct": 15,
+            "accuracy": 0.25
+          },
+          "31": {
+            "n": 60,
+            "correct": 34,
+            "accuracy": 0.5666666666666667
+          },
+          "32": {
+            "n": 60,
+            "correct": 14,
+            "accuracy": 0.23333333333333334
+          },
+          "36": {
+            "n": 60,
+            "correct": 54,
+            "accuracy": 0.9
+          },
+          "39": {
+            "n": 60,
+            "correct": 46,
+            "accuracy": 0.7666666666666667
+          }
+        },
+        "old": null,
+        "new": null
+      }
+    },
+    {
+      "seed": 23,
+      "mode": "new_only",
+      "stage": 2,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8
+      ],
+      "old_replay_windows": 0,
+      "available_training_windows": 360,
+      "training_fit": {
+        "validation_accuracy": 0.28611111640930176,
+        "checkpoint_step": 100,
+        "elapsed_seconds": 0.08109595799942326
+      },
+      "results": {
+        "overall": {
+          "n": 540,
+          "correct": 121,
+          "accuracy": 0.22407407407407406
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "8": {
+            "n": 60,
+            "correct": 44,
+            "accuracy": 0.7333333333333333
+          },
+          "11": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "23": {
+            "n": 60,
+            "correct": 49,
+            "accuracy": 0.8166666666666667
+          },
+          "29": {
+            "n": 60,
+            "correct": 28,
+            "accuracy": 0.4666666666666667
+          },
+          "31": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "32": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "36": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "39": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          }
+        },
+        "old": {
+          "n": 360,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "new": {
+          "n": 180,
+          "correct": 121,
+          "accuracy": 0.6722222222222223
+        }
+      },
+      "forgetting": 0.49444444444444446
+    },
+    {
+      "seed": 23,
+      "mode": "replay",
+      "stage": 2,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8
+      ],
+      "old_replay_windows": 60,
+      "available_training_windows": 420,
+      "training_fit": {
+        "validation_accuracy": 0.5,
+        "checkpoint_step": 20,
+        "elapsed_seconds": 0.07900183299898345
+      },
+      "results": {
+        "overall": {
+          "n": 540,
+          "correct": 210,
+          "accuracy": 0.3888888888888889
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 14,
+            "accuracy": 0.23333333333333334
+          },
+          "8": {
+            "n": 60,
+            "correct": 20,
+            "accuracy": 0.3333333333333333
+          },
+          "11": {
+            "n": 60,
+            "correct": 13,
+            "accuracy": 0.21666666666666667
+          },
+          "23": {
+            "n": 60,
+            "correct": 36,
+            "accuracy": 0.6
+          },
+          "29": {
+            "n": 60,
+            "correct": 14,
+            "accuracy": 0.23333333333333334
+          },
+          "31": {
+            "n": 60,
+            "correct": 11,
+            "accuracy": 0.18333333333333332
+          },
+          "32": {
+            "n": 60,
+            "correct": 15,
+            "accuracy": 0.25
+          },
+          "36": {
+            "n": 60,
+            "correct": 44,
+            "accuracy": 0.7333333333333333
+          },
+          "39": {
+            "n": 60,
+            "correct": 43,
+            "accuracy": 0.7166666666666667
+          }
+        },
+        "old": {
+          "n": 360,
+          "correct": 140,
+          "accuracy": 0.3888888888888889
+        },
+        "new": {
+          "n": 180,
+          "correct": 70,
+          "accuracy": 0.3888888888888889
+        }
+      },
+      "forgetting": 0.10555555555555557
+    },
+    {
+      "seed": 23,
+      "mode": "replay_kd",
+      "stage": 2,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8
+      ],
+      "old_replay_windows": 60,
+      "available_training_windows": 420,
+      "training_fit": {
+        "validation_accuracy": 0.5,
+        "checkpoint_step": 100,
+        "elapsed_seconds": 0.11243095800091396
+      },
+      "results": {
+        "overall": {
+          "n": 540,
+          "correct": 251,
+          "accuracy": 0.4648148148148148
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 14,
+            "accuracy": 0.23333333333333334
+          },
+          "8": {
+            "n": 60,
+            "correct": 37,
+            "accuracy": 0.6166666666666667
+          },
+          "11": {
+            "n": 60,
+            "correct": 20,
+            "accuracy": 0.3333333333333333
+          },
+          "23": {
+            "n": 60,
+            "correct": 41,
+            "accuracy": 0.6833333333333333
+          },
+          "29": {
+            "n": 60,
+            "correct": 35,
+            "accuracy": 0.5833333333333334
+          },
+          "31": {
+            "n": 60,
+            "correct": 15,
+            "accuracy": 0.25
+          },
+          "32": {
+            "n": 60,
+            "correct": 11,
+            "accuracy": 0.18333333333333332
+          },
+          "36": {
+            "n": 60,
+            "correct": 40,
+            "accuracy": 0.6666666666666666
+          },
+          "39": {
+            "n": 60,
+            "correct": 38,
+            "accuracy": 0.6333333333333333
+          }
+        },
+        "old": {
+          "n": 360,
+          "correct": 138,
+          "accuracy": 0.38333333333333336
+        },
+        "new": {
+          "n": 180,
+          "correct": 113,
+          "accuracy": 0.6277777777777778
+        }
+      },
+      "forgetting": 0.11111111111111116
+    },
+    {
+      "seed": 23,
+      "mode": "joint",
+      "stage": 2,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8
+      ],
+      "old_replay_windows": 0,
+      "available_training_windows": 1080,
+      "training_fit": {
+        "validation_accuracy": 0.5888888835906982,
+        "checkpoint_step": 80,
+        "elapsed_seconds": 0.08202333400004136
+      },
+      "results": {
+        "overall": {
+          "n": 540,
+          "correct": 256,
+          "accuracy": 0.4740740740740741
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 16,
+            "accuracy": 0.26666666666666666
+          },
+          "8": {
+            "n": 60,
+            "correct": 28,
+            "accuracy": 0.4666666666666667
+          },
+          "11": {
+            "n": 60,
+            "correct": 18,
+            "accuracy": 0.3
+          },
+          "23": {
+            "n": 60,
+            "correct": 30,
+            "accuracy": 0.5
+          },
+          "29": {
+            "n": 60,
+            "correct": 24,
+            "accuracy": 0.4
+          },
+          "31": {
+            "n": 60,
+            "correct": 25,
+            "accuracy": 0.4166666666666667
+          },
+          "32": {
+            "n": 60,
+            "correct": 18,
+            "accuracy": 0.3
+          },
+          "36": {
+            "n": 60,
+            "correct": 52,
+            "accuracy": 0.8666666666666667
+          },
+          "39": {
+            "n": 60,
+            "correct": 45,
+            "accuracy": 0.75
+          }
+        },
+        "old": {
+          "n": 360,
+          "correct": 174,
+          "accuracy": 0.48333333333333334
+        },
+        "new": {
+          "n": 180,
+          "correct": 82,
+          "accuracy": 0.45555555555555555
+        }
+      },
+      "forgetting": 0.011111111111111118
+    },
+    {
+      "seed": 23,
+      "mode": "new_only",
+      "stage": 3,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8,
+        37,
+        45,
+        2
+      ],
+      "old_replay_windows": 0,
+      "available_training_windows": 360,
+      "training_fit": {
+        "validation_accuracy": 0.18541666865348816,
+        "checkpoint_step": 20,
+        "elapsed_seconds": 0.07962983399920631
+      },
+      "results": {
+        "overall": {
+          "n": 720,
+          "correct": 106,
+          "accuracy": 0.14722222222222223
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "2": {
+            "n": 60,
+            "correct": 12,
+            "accuracy": 0.2
+          },
+          "8": {
+            "n": 60,
+            "correct": 4,
+            "accuracy": 0.06666666666666667
+          },
+          "11": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "23": {
+            "n": 60,
+            "correct": 5,
+            "accuracy": 0.08333333333333333
+          },
+          "29": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "31": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "32": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "36": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "37": {
+            "n": 60,
+            "correct": 60,
+            "accuracy": 1.0
+          },
+          "39": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "45": {
+            "n": 60,
+            "correct": 25,
+            "accuracy": 0.4166666666666667
+          }
+        },
+        "old": {
+          "n": 540,
+          "correct": 9,
+          "accuracy": 0.016666666666666666
+        },
+        "new": {
+          "n": 180,
+          "correct": 97,
+          "accuracy": 0.5388888888888889
+        }
+      },
+      "forgetting": 0.5370370370370371
+    },
+    {
+      "seed": 23,
+      "mode": "replay",
+      "stage": 3,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8,
+        37,
+        45,
+        2
+      ],
+      "old_replay_windows": 90,
+      "available_training_windows": 450,
+      "training_fit": {
+        "validation_accuracy": 0.3687500059604645,
+        "checkpoint_step": 100,
+        "elapsed_seconds": 0.08174812499964901
+      },
+      "results": {
+        "overall": {
+          "n": 720,
+          "correct": 215,
+          "accuracy": 0.2986111111111111
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 15,
+            "accuracy": 0.25
+          },
+          "2": {
+            "n": 60,
+            "correct": 11,
+            "accuracy": 0.18333333333333332
+          },
+          "8": {
+            "n": 60,
+            "correct": 19,
+            "accuracy": 0.31666666666666665
+          },
+          "11": {
+            "n": 60,
+            "correct": 21,
+            "accuracy": 0.35
+          },
+          "23": {
+            "n": 60,
+            "correct": 20,
+            "accuracy": 0.3333333333333333
+          },
+          "29": {
+            "n": 60,
+            "correct": 1,
+            "accuracy": 0.016666666666666666
+          },
+          "31": {
+            "n": 60,
+            "correct": 3,
+            "accuracy": 0.05
+          },
+          "32": {
+            "n": 60,
+            "correct": 7,
+            "accuracy": 0.11666666666666667
+          },
+          "36": {
+            "n": 60,
+            "correct": 15,
+            "accuracy": 0.25
+          },
+          "37": {
+            "n": 60,
+            "correct": 49,
+            "accuracy": 0.8166666666666667
+          },
+          "39": {
+            "n": 60,
+            "correct": 36,
+            "accuracy": 0.6
+          },
+          "45": {
+            "n": 60,
+            "correct": 18,
+            "accuracy": 0.3
+          }
+        },
+        "old": {
+          "n": 540,
+          "correct": 137,
+          "accuracy": 0.2537037037037037
+        },
+        "new": {
+          "n": 180,
+          "correct": 78,
+          "accuracy": 0.43333333333333335
+        }
+      },
+      "forgetting": 0.2074074074074074
+    },
+    {
+      "seed": 23,
+      "mode": "replay_kd",
+      "stage": 3,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8,
+        37,
+        45,
+        2
+      ],
+      "old_replay_windows": 90,
+      "available_training_windows": 450,
+      "training_fit": {
+        "validation_accuracy": 0.3708333373069763,
+        "checkpoint_step": 60,
+        "elapsed_seconds": 0.11374387499927252
+      },
+      "results": {
+        "overall": {
+          "n": 720,
+          "correct": 194,
+          "accuracy": 0.26944444444444443
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 9,
+            "accuracy": 0.15
+          },
+          "2": {
+            "n": 60,
+            "correct": 12,
+            "accuracy": 0.2
+          },
+          "8": {
+            "n": 60,
+            "correct": 20,
+            "accuracy": 0.3333333333333333
+          },
+          "11": {
+            "n": 60,
+            "correct": 14,
+            "accuracy": 0.23333333333333334
+          },
+          "23": {
+            "n": 60,
+            "correct": 22,
+            "accuracy": 0.36666666666666664
+          },
+          "29": {
+            "n": 60,
+            "correct": 4,
+            "accuracy": 0.06666666666666667
+          },
+          "31": {
+            "n": 60,
+            "correct": 7,
+            "accuracy": 0.11666666666666667
+          },
+          "32": {
+            "n": 60,
+            "correct": 7,
+            "accuracy": 0.11666666666666667
+          },
+          "36": {
+            "n": 60,
+            "correct": 10,
+            "accuracy": 0.16666666666666666
+          },
+          "37": {
+            "n": 60,
+            "correct": 52,
+            "accuracy": 0.8666666666666667
+          },
+          "39": {
+            "n": 60,
+            "correct": 25,
+            "accuracy": 0.4166666666666667
+          },
+          "45": {
+            "n": 60,
+            "correct": 12,
+            "accuracy": 0.2
+          }
+        },
+        "old": {
+          "n": 540,
+          "correct": 118,
+          "accuracy": 0.21851851851851853
+        },
+        "new": {
+          "n": 180,
+          "correct": 76,
+          "accuracy": 0.4222222222222222
+        }
+      },
+      "forgetting": 0.32962962962962966
+    },
+    {
+      "seed": 23,
+      "mode": "joint",
+      "stage": 3,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8,
+        37,
+        45,
+        2
+      ],
+      "old_replay_windows": 0,
+      "available_training_windows": 1440,
+      "training_fit": {
+        "validation_accuracy": 0.43958333134651184,
+        "checkpoint_step": 80,
+        "elapsed_seconds": 0.07846708300166938
+      },
+      "results": {
+        "overall": {
+          "n": 720,
+          "correct": 269,
+          "accuracy": 0.3736111111111111
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 34,
+            "accuracy": 0.5666666666666667
+          },
+          "2": {
+            "n": 60,
+            "correct": 8,
+            "accuracy": 0.13333333333333333
+          },
+          "8": {
+            "n": 60,
+            "correct": 29,
+            "accuracy": 0.48333333333333334
+          },
+          "11": {
+            "n": 60,
+            "correct": 28,
+            "accuracy": 0.4666666666666667
+          },
+          "23": {
+            "n": 60,
+            "correct": 21,
+            "accuracy": 0.35
+          },
+          "29": {
+            "n": 60,
+            "correct": 18,
+            "accuracy": 0.3
+          },
+          "31": {
+            "n": 60,
+            "correct": 25,
+            "accuracy": 0.4166666666666667
+          },
+          "32": {
+            "n": 60,
+            "correct": 11,
+            "accuracy": 0.18333333333333332
+          },
+          "36": {
+            "n": 60,
+            "correct": 28,
+            "accuracy": 0.4666666666666667
+          },
+          "37": {
+            "n": 60,
+            "correct": 29,
+            "accuracy": 0.48333333333333334
+          },
+          "39": {
+            "n": 60,
+            "correct": 35,
+            "accuracy": 0.5833333333333334
+          },
+          "45": {
+            "n": 60,
+            "correct": 3,
+            "accuracy": 0.05
+          }
+        },
+        "old": {
+          "n": 540,
+          "correct": 229,
+          "accuracy": 0.42407407407407405
+        },
+        "new": {
+          "n": 180,
+          "correct": 40,
+          "accuracy": 0.2222222222222222
+        }
+      },
+      "forgetting": 0.07222222222222224
+    },
+    {
+      "seed": 37,
+      "mode": "shared_base",
+      "stage": 1,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11
+      ],
+      "training_fit": {
+        "validation_accuracy": 0.637499988079071,
+        "checkpoint_step": 100,
+        "elapsed_seconds": 0.11284574999990582
+      },
+      "results": {
+        "overall": {
+          "n": 360,
+          "correct": 205,
+          "accuracy": 0.5694444444444444
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 29,
+            "accuracy": 0.48333333333333334
+          },
+          "11": {
+            "n": 60,
+            "correct": 40,
+            "accuracy": 0.6666666666666666
+          },
+          "31": {
+            "n": 60,
+            "correct": 33,
+            "accuracy": 0.55
+          },
+          "32": {
+            "n": 60,
+            "correct": 9,
+            "accuracy": 0.15
+          },
+          "36": {
+            "n": 60,
+            "correct": 57,
+            "accuracy": 0.95
+          },
+          "39": {
+            "n": 60,
+            "correct": 37,
+            "accuracy": 0.6166666666666667
+          }
+        },
+        "old": null,
+        "new": null
+      }
+    },
+    {
+      "seed": 37,
+      "mode": "new_only",
+      "stage": 2,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8
+      ],
+      "old_replay_windows": 0,
+      "available_training_windows": 360,
+      "training_fit": {
+        "validation_accuracy": 0.2888889014720917,
+        "checkpoint_step": 80,
+        "elapsed_seconds": 0.07881116700082202
+      },
+      "results": {
+        "overall": {
+          "n": 540,
+          "correct": 120,
+          "accuracy": 0.2222222222222222
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "8": {
+            "n": 60,
+            "correct": 43,
+            "accuracy": 0.7166666666666667
+          },
+          "11": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "23": {
+            "n": 60,
+            "correct": 49,
+            "accuracy": 0.8166666666666667
+          },
+          "29": {
+            "n": 60,
+            "correct": 28,
+            "accuracy": 0.4666666666666667
+          },
+          "31": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "32": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "36": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "39": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          }
+        },
+        "old": {
+          "n": 360,
+          "correct": 0,
+          "accuracy": 0.0
+        },
+        "new": {
+          "n": 180,
+          "correct": 120,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "forgetting": 0.5694444444444444
+    },
+    {
+      "seed": 37,
+      "mode": "replay",
+      "stage": 2,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8
+      ],
+      "old_replay_windows": 60,
+      "available_training_windows": 420,
+      "training_fit": {
+        "validation_accuracy": 0.5277777910232544,
+        "checkpoint_step": 40,
+        "elapsed_seconds": 0.07907566699941526
+      },
+      "results": {
+        "overall": {
+          "n": 540,
+          "correct": 256,
+          "accuracy": 0.4740740740740741
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 15,
+            "accuracy": 0.25
+          },
+          "8": {
+            "n": 60,
+            "correct": 33,
+            "accuracy": 0.55
+          },
+          "11": {
+            "n": 60,
+            "correct": 30,
+            "accuracy": 0.5
+          },
+          "23": {
+            "n": 60,
+            "correct": 51,
+            "accuracy": 0.85
+          },
+          "29": {
+            "n": 60,
+            "correct": 22,
+            "accuracy": 0.36666666666666664
+          },
+          "31": {
+            "n": 60,
+            "correct": 16,
+            "accuracy": 0.26666666666666666
+          },
+          "32": {
+            "n": 60,
+            "correct": 6,
+            "accuracy": 0.1
+          },
+          "36": {
+            "n": 60,
+            "correct": 43,
+            "accuracy": 0.7166666666666667
+          },
+          "39": {
+            "n": 60,
+            "correct": 40,
+            "accuracy": 0.6666666666666666
+          }
+        },
+        "old": {
+          "n": 360,
+          "correct": 150,
+          "accuracy": 0.4166666666666667
+        },
+        "new": {
+          "n": 180,
+          "correct": 106,
+          "accuracy": 0.5888888888888889
+        }
+      },
+      "forgetting": 0.15277777777777776
+    },
+    {
+      "seed": 37,
+      "mode": "replay_kd",
+      "stage": 2,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8
+      ],
+      "old_replay_windows": 60,
+      "available_training_windows": 420,
+      "training_fit": {
+        "validation_accuracy": 0.5138888955116272,
+        "checkpoint_step": 40,
+        "elapsed_seconds": 0.11264174999996612
+      },
+      "results": {
+        "overall": {
+          "n": 540,
+          "correct": 256,
+          "accuracy": 0.4740740740740741
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 23,
+            "accuracy": 0.38333333333333336
+          },
+          "8": {
+            "n": 60,
+            "correct": 31,
+            "accuracy": 0.5166666666666667
+          },
+          "11": {
+            "n": 60,
+            "correct": 37,
+            "accuracy": 0.6166666666666667
+          },
+          "23": {
+            "n": 60,
+            "correct": 51,
+            "accuracy": 0.85
+          },
+          "29": {
+            "n": 60,
+            "correct": 24,
+            "accuracy": 0.4
+          },
+          "31": {
+            "n": 60,
+            "correct": 10,
+            "accuracy": 0.16666666666666666
+          },
+          "32": {
+            "n": 60,
+            "correct": 7,
+            "accuracy": 0.11666666666666667
+          },
+          "36": {
+            "n": 60,
+            "correct": 43,
+            "accuracy": 0.7166666666666667
+          },
+          "39": {
+            "n": 60,
+            "correct": 30,
+            "accuracy": 0.5
+          }
+        },
+        "old": {
+          "n": 360,
+          "correct": 150,
+          "accuracy": 0.4166666666666667
+        },
+        "new": {
+          "n": 180,
+          "correct": 106,
+          "accuracy": 0.5888888888888889
+        }
+      },
+      "forgetting": 0.15277777777777776
+    },
+    {
+      "seed": 37,
+      "mode": "joint",
+      "stage": 2,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8
+      ],
+      "old_replay_windows": 0,
+      "available_training_windows": 1080,
+      "training_fit": {
+        "validation_accuracy": 0.5416666865348816,
+        "checkpoint_step": 100,
+        "elapsed_seconds": 0.07999633299914422
+      },
+      "results": {
+        "overall": {
+          "n": 540,
+          "correct": 277,
+          "accuracy": 0.512962962962963
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 25,
+            "accuracy": 0.4166666666666667
+          },
+          "8": {
+            "n": 60,
+            "correct": 31,
+            "accuracy": 0.5166666666666667
+          },
+          "11": {
+            "n": 60,
+            "correct": 44,
+            "accuracy": 0.7333333333333333
+          },
+          "23": {
+            "n": 60,
+            "correct": 42,
+            "accuracy": 0.7
+          },
+          "29": {
+            "n": 60,
+            "correct": 25,
+            "accuracy": 0.4166666666666667
+          },
+          "31": {
+            "n": 60,
+            "correct": 6,
+            "accuracy": 0.1
+          },
+          "32": {
+            "n": 60,
+            "correct": 9,
+            "accuracy": 0.15
+          },
+          "36": {
+            "n": 60,
+            "correct": 54,
+            "accuracy": 0.9
+          },
+          "39": {
+            "n": 60,
+            "correct": 41,
+            "accuracy": 0.6833333333333333
+          }
+        },
+        "old": {
+          "n": 360,
+          "correct": 179,
+          "accuracy": 0.49722222222222223
+        },
+        "new": {
+          "n": 180,
+          "correct": 98,
+          "accuracy": 0.5444444444444444
+        }
+      },
+      "forgetting": 0.07222222222222223
+    },
+    {
+      "seed": 37,
+      "mode": "new_only",
+      "stage": 3,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8,
+        37,
+        45,
+        2
+      ],
+      "old_replay_windows": 0,
+      "available_training_windows": 360,
+      "training_fit": {
+        "validation_accuracy": 0.1770833283662796,
+        "checkpoint_step": 100,
+        "elapsed_seconds": 0.07890487499935261
+      },
+      "results": {
+        "overall": {
+          "n": 720,
+          "correct": 109,
+          "accuracy": 0.15138888888888888
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "2": {
+            "n": 60,
+            "correct": 14,
+            "accuracy": 0.23333333333333334
+          },
+          "8": {
+            "n": 60,
+            "correct": 1,
+            "accuracy": 0.016666666666666666
+          },
+          "11": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "23": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "29": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "31": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "32": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "36": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "37": {
+            "n": 60,
+            "correct": 60,
+            "accuracy": 1.0
+          },
+          "39": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "45": {
+            "n": 60,
+            "correct": 34,
+            "accuracy": 0.5666666666666667
+          }
+        },
+        "old": {
+          "n": 540,
+          "correct": 1,
+          "accuracy": 0.001851851851851852
+        },
+        "new": {
+          "n": 180,
+          "correct": 108,
+          "accuracy": 0.6
+        }
+      },
+      "forgetting": 0.6
+    },
+    {
+      "seed": 37,
+      "mode": "replay",
+      "stage": 3,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8,
+        37,
+        45,
+        2
+      ],
+      "old_replay_windows": 90,
+      "available_training_windows": 450,
+      "training_fit": {
+        "validation_accuracy": 0.36666667461395264,
+        "checkpoint_step": 100,
+        "elapsed_seconds": 0.07864041599896154
+      },
+      "results": {
+        "overall": {
+          "n": 720,
+          "correct": 207,
+          "accuracy": 0.2875
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 17,
+            "accuracy": 0.2833333333333333
+          },
+          "2": {
+            "n": 60,
+            "correct": 11,
+            "accuracy": 0.18333333333333332
+          },
+          "8": {
+            "n": 60,
+            "correct": 22,
+            "accuracy": 0.36666666666666664
+          },
+          "11": {
+            "n": 60,
+            "correct": 16,
+            "accuracy": 0.26666666666666666
+          },
+          "23": {
+            "n": 60,
+            "correct": 13,
+            "accuracy": 0.21666666666666667
+          },
+          "29": {
+            "n": 60,
+            "correct": 1,
+            "accuracy": 0.016666666666666666
+          },
+          "31": {
+            "n": 60,
+            "correct": 2,
+            "accuracy": 0.03333333333333333
+          },
+          "32": {
+            "n": 60,
+            "correct": 8,
+            "accuracy": 0.13333333333333333
+          },
+          "36": {
+            "n": 60,
+            "correct": 12,
+            "accuracy": 0.2
+          },
+          "37": {
+            "n": 60,
+            "correct": 50,
+            "accuracy": 0.8333333333333334
+          },
+          "39": {
+            "n": 60,
+            "correct": 37,
+            "accuracy": 0.6166666666666667
+          },
+          "45": {
+            "n": 60,
+            "correct": 18,
+            "accuracy": 0.3
+          }
+        },
+        "old": {
+          "n": 540,
+          "correct": 128,
+          "accuracy": 0.23703703703703705
+        },
+        "new": {
+          "n": 180,
+          "correct": 79,
+          "accuracy": 0.4388888888888889
+        }
+      },
+      "forgetting": 0.3444444444444445
+    },
+    {
+      "seed": 37,
+      "mode": "replay_kd",
+      "stage": 3,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8,
+        37,
+        45,
+        2
+      ],
+      "old_replay_windows": 90,
+      "available_training_windows": 450,
+      "training_fit": {
+        "validation_accuracy": 0.35624998807907104,
+        "checkpoint_step": 100,
+        "elapsed_seconds": 0.11762066600022081
+      },
+      "results": {
+        "overall": {
+          "n": 720,
+          "correct": 209,
+          "accuracy": 0.2902777777777778
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 16,
+            "accuracy": 0.26666666666666666
+          },
+          "2": {
+            "n": 60,
+            "correct": 10,
+            "accuracy": 0.16666666666666666
+          },
+          "8": {
+            "n": 60,
+            "correct": 23,
+            "accuracy": 0.38333333333333336
+          },
+          "11": {
+            "n": 60,
+            "correct": 19,
+            "accuracy": 0.31666666666666665
+          },
+          "23": {
+            "n": 60,
+            "correct": 18,
+            "accuracy": 0.3
+          },
+          "29": {
+            "n": 60,
+            "correct": 0,
+            "accuracy": 0.0
+          },
+          "31": {
+            "n": 60,
+            "correct": 3,
+            "accuracy": 0.05
+          },
+          "32": {
+            "n": 60,
+            "correct": 9,
+            "accuracy": 0.15
+          },
+          "36": {
+            "n": 60,
+            "correct": 14,
+            "accuracy": 0.23333333333333334
+          },
+          "37": {
+            "n": 60,
+            "correct": 48,
+            "accuracy": 0.8
+          },
+          "39": {
+            "n": 60,
+            "correct": 30,
+            "accuracy": 0.5
+          },
+          "45": {
+            "n": 60,
+            "correct": 19,
+            "accuracy": 0.31666666666666665
+          }
+        },
+        "old": {
+          "n": 540,
+          "correct": 132,
+          "accuracy": 0.24444444444444444
+        },
+        "new": {
+          "n": 180,
+          "correct": 77,
+          "accuracy": 0.42777777777777776
+        }
+      },
+      "forgetting": 0.33148148148148143
+    },
+    {
+      "seed": 37,
+      "mode": "joint",
+      "stage": 3,
+      "tested_labels": [
+        31,
+        32,
+        36,
+        39,
+        1,
+        11,
+        23,
+        29,
+        8,
+        37,
+        45,
+        2
+      ],
+      "old_replay_windows": 0,
+      "available_training_windows": 1440,
+      "training_fit": {
+        "validation_accuracy": 0.4333333373069763,
+        "checkpoint_step": 40,
+        "elapsed_seconds": 0.07824525000069116
+      },
+      "results": {
+        "overall": {
+          "n": 720,
+          "correct": 261,
+          "accuracy": 0.3625
+        },
+        "per_class": {
+          "1": {
+            "n": 60,
+            "correct": 17,
+            "accuracy": 0.2833333333333333
+          },
+          "2": {
+            "n": 60,
+            "correct": 5,
+            "accuracy": 0.08333333333333333
+          },
+          "8": {
+            "n": 60,
+            "correct": 24,
+            "accuracy": 0.4
+          },
+          "11": {
+            "n": 60,
+            "correct": 34,
+            "accuracy": 0.5666666666666667
+          },
+          "23": {
+            "n": 60,
+            "correct": 25,
+            "accuracy": 0.4166666666666667
+          },
+          "29": {
+            "n": 60,
+            "correct": 13,
+            "accuracy": 0.21666666666666667
+          },
+          "31": {
+            "n": 60,
+            "correct": 14,
+            "accuracy": 0.23333333333333334
+          },
+          "32": {
+            "n": 60,
+            "correct": 4,
+            "accuracy": 0.06666666666666667
+          },
+          "36": {
+            "n": 60,
+            "correct": 49,
+            "accuracy": 0.8166666666666667
+          },
+          "37": {
+            "n": 60,
+            "correct": 24,
+            "accuracy": 0.4
+          },
+          "39": {
+            "n": 60,
+            "correct": 42,
+            "accuracy": 0.7
+          },
+          "45": {
+            "n": 60,
+            "correct": 10,
+            "accuracy": 0.16666666666666666
+          }
+        },
+        "old": {
+          "n": 540,
+          "correct": 222,
+          "accuracy": 0.4111111111111111
+        },
+        "new": {
+          "n": 180,
+          "correct": 39,
+          "accuracy": 0.21666666666666667
+        }
+      },
+      "forgetting": 0.16481481481481483
+    }
+  ],
+  "aggregate": {
+    "1": {
+      "shared_base": {
+        "overall": {
+          "mean": 0.5416666666666666,
+          "sd": 0.04110735718596871,
+          "count": 3
+        },
+        "elapsed_seconds": {
+          "mean": 0.6365180000005543,
+          "sd": 0.9085196584473063,
+          "count": 3
+        }
+      }
+    },
+    "2": {
+      "new_only": {
+        "overall": {
+          "mean": 0.22469135802469134,
+          "sd": 0.0028287504289850906,
+          "count": 3
+        },
+        "old": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "count": 3
+        },
+        "new": {
+          "mean": 0.674074074074074,
+          "sd": 0.008486251286955277,
+          "count": 3
+        },
+        "forgetting": {
+          "mean": 0.5416666666666666,
+          "sd": 0.04110735718596868,
+          "count": 3
+        },
+        "elapsed_seconds": {
+          "mean": 0.11268245833343826,
+          "sd": 0.05669962023577315,
+          "count": 3
+        }
+      },
+      "replay": {
+        "overall": {
+          "mean": 0.44753086419753085,
+          "sd": 0.05086135075336918,
+          "count": 3
+        },
+        "old": {
+          "mean": 0.4018518518518519,
+          "sd": 0.013981174880131023,
+          "count": 3
+        },
+        "new": {
+          "mean": 0.5388888888888889,
+          "sd": 0.1322875655532295,
+          "count": 3
+        },
+        "forgetting": {
+          "mean": 0.13981481481481484,
+          "sd": 0.029960536458080427,
+          "count": 3
+        },
+        "elapsed_seconds": {
+          "mean": 0.07915672233260314,
+          "sd": 0.00020764219044102237,
+          "count": 3
+        }
+      },
+      "replay_kd": {
+        "overall": {
+          "mean": 0.4728395061728395,
+          "sd": 0.007484170156161828,
+          "count": 3
+        },
+        "old": {
+          "mean": 0.4064814814814815,
+          "sd": 0.020094939272417314,
+          "count": 3
+        },
+        "new": {
+          "mean": 0.6055555555555556,
+          "sd": 0.020030840419244376,
+          "count": 3
+        },
+        "forgetting": {
+          "mean": 0.1351851851851852,
+          "sd": 0.021576259625427828,
+          "count": 3
+        },
+        "elapsed_seconds": {
+          "mean": 0.14353330533352468,
+          "sd": 0.05368839804048512,
+          "count": 3
+        }
+      },
+      "joint": {
+        "overall": {
+          "mean": 0.4901234567901234,
+          "sd": 0.02031417613815349,
+          "count": 3
+        },
+        "old": {
+          "mean": 0.49444444444444446,
+          "sd": 0.010015420209622188,
+          "count": 3
+        },
+        "new": {
+          "mean": 0.4814814814814814,
+          "sd": 0.05480980958129162,
+          "count": 3
+        },
+        "forgetting": {
+          "mean": 0.04722222222222223,
+          "sd": 0.03203489609630777,
+          "count": 3
+        },
+        "elapsed_seconds": {
+          "mean": 0.08049015299972477,
+          "sd": 0.00135550239034785,
+          "count": 3
+        }
+      }
+    },
+    "3": {
+      "new_only": {
+        "overall": {
+          "mean": 0.1527777777777778,
+          "sd": 0.006364688465216437,
+          "count": 3
+        },
+        "old": {
+          "mean": 0.011728395061728396,
+          "sd": 0.008553337321327788,
+          "count": 3
+        },
+        "new": {
+          "mean": 0.575925925925926,
+          "sd": 0.032552584872679535,
+          "count": 3
+        },
+        "forgetting": {
+          "mean": 0.5740740740740741,
+          "sd": 0.032919238582650265,
+          "count": 3
+        },
+        "elapsed_seconds": {
+          "mean": 0.1200275976661942,
+          "sd": 0.07059974263739158,
+          "count": 3
+        }
+      },
+      "replay": {
+        "overall": {
+          "mean": 0.2833333333333333,
+          "sd": 0.01773214629833847,
+          "count": 3
+        },
+        "old": {
+          "mean": 0.22962962962962963,
+          "sd": 0.028508896885816024,
+          "count": 3
+        },
+        "new": {
+          "mean": 0.4444444444444445,
+          "sd": 0.014698618394803293,
+          "count": 3
+        },
+        "forgetting": {
+          "mean": 0.3148148148148148,
+          "sd": 0.09608238348942852,
+          "count": 3
+        },
+        "elapsed_seconds": {
+          "mean": 0.08129663866626895,
+          "sd": 0.002461729175771164,
+          "count": 3
+        }
+      },
+      "replay_kd": {
+        "overall": {
+          "mean": 0.27499999999999997,
+          "sd": 0.01339395939026801,
+          "count": 3
+        },
+        "old": {
+          "mean": 0.22592592592592595,
+          "sd": 0.016144070161261747,
+          "count": 3
+        },
+        "new": {
+          "mean": 0.4222222222222222,
+          "sd": 0.005555555555555536,
+          "count": 3
+        },
+        "forgetting": {
+          "mean": 0.34074074074074073,
+          "sd": 0.017665540766980476,
+          "count": 3
+        },
+        "elapsed_seconds": {
+          "mean": 0.1164990276665776,
+          "sd": 0.002399719551315844,
+          "count": 3
+        }
+      },
+      "joint": {
+        "overall": {
+          "mean": 0.3611111111111111,
+          "sd": 0.013249155575235365,
+          "count": 3
+        },
+        "old": {
+          "mean": 0.419753086419753,
+          "sd": 0.00748417015616181,
+          "count": 3
+        },
+        "new": {
+          "mean": 0.1851851851851852,
+          "sd": 0.05940375900868681,
+          "count": 3
+        },
+        "forgetting": {
+          "mean": 0.11419753086419754,
+          "sd": 0.046897333119068095,
+          "count": 3
+        },
+        "elapsed_seconds": {
+          "mean": 0.07864625000062613,
+          "sd": 0.0005145364710426318,
+          "count": 3
+        }
+      }
+    }
+  }
+}

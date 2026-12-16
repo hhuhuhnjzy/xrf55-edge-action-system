@@ -1,0 +1,57 @@
+{
+  "corpus_samples": 2640,
+  "splits": {
+    "train": 1440,
+    "validation": 480,
+    "test": 720
+  },
+  "paired_rgb": 600,
+  "observed_prediction_rows": {
+    "zeroshot": 54000,
+    "calibration": 34560,
+    "incremental": 16200,
+    "distillation": 21600
+  },
+  "environments": {
+    "zeroshot": {
+      "device": "mps",
+      "torch": "2.11.0",
+      "os": "27.2.1",
+      "architecture": "arm64",
+      "python": "3.12.16",
+      "cpu_fallback": "0",
+      "gpu": "Apple M5 Pro",
+      "gpu_cores": 20
+    },
+    "calibration": {
+      "device": "mps",
+      "torch": "2.11.0",
+      "os": "27.2.1",
+      "architecture": "arm64",
+      "python": "3.12.16",
+      "cpu_fallback": "0",
+      "gpu": "Apple M5 Pro",
+      "gpu_cores": 20
+    },
+    "incremental": {
+      "device": "mps",
+      "torch": "2.11.0",
+      "os": "27.2.1",
+      "architecture": "arm64",
+      "python": "3.12.16",
+      "cpu_fallback": "0",
+      "gpu": "Apple M5 Pro",
+      "gpu_cores": 20
+    },
+    "distillation": {
+      "device": "mps",
+      "torch": "2.11.0",
+      "os": "27.2.1",
+      "architecture": "arm64",
+      "python": "3.12.16",
+      "cpu_fallback": "0",
+      "gpu": "Apple M5 Pro",
+      "gpu_cores": 20
+    }
+  }
+}

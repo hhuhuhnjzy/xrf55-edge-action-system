@@ -1,0 +1,22 @@
+{
+  "name": "xrf55-edge-action-system",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "imports": {
+    "#rfid": "./src/domain/rfid.mjs",
+    "#corpus": "./src/domain/corpus.mjs",
+    "#versions": "./src/domain/versions.mjs",
+    "#evaluation": "./src/domain/evaluation.mjs",
+    "#dom": "./src/ui/dom.mjs",
+    "#waveform": "./src/ui/waveform.mjs",
+    "#lab": "./src/ui/lab.mjs",
+    "#app": "./src/ui/app.mjs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "benchmark": "node scripts/benchmark.mjs"
+  }
+}

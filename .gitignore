@@ -9,9 +9,10 @@ __pycache__/
 *.pyc
 *.part
 .venv/
-experiments/cache/rfid/
-experiments/cache/rgb/
-experiments/cache/models/
+experiments/cache/
+experiments/edge/data/
+experiments/results/*.npz
 experiments/results-rerun/
+/experiments/edge/离线演示.html
 /experiments/XRF55三方向_离线演示.html
 /xrf55-node-benchmark.json

@@ -43,3 +43,27 @@ class Sample:
     def key(self):
         return f"{self.subject:02d}_{self.action:02d}_{self.trial:02d}"
 
+
+# Scene 1 participants with complete, public RGB trials in the reported run.
+RGB_SUBJECTS = (1, 3, 4, 5, 6)
+BROWSER_LABELS = (23, 29, 31, 32, 36, 37, 39, 45)
+DEMO_TRIALS = (1, 11)
+
+
+def rfid_samples():
+    return [Sample(subject, label, trial)
+            for people in SPLIT_SUBJECTS.values() for subject in people
+            for label in LABELS for trial in TRIALS]
+
+
+def rgb_samples():
+    return [Sample(subject, label, trial)
+            for subject in RGB_SUBJECTS for label in LABELS for trial in VIDEO_TRIALS]
+
+
+def check_video_keys(keys):
+    expected = {sample.key for sample in rgb_samples()}
+    actual = set(keys)
+    if len(keys) != len(expected) or actual != expected:
+        raise ValueError(f"Expected exactly {len(expected)} paired videos. "
+                         f"Missing {sorted(expected - actual)[:3]}, unexpected {sorted(actual - expected)[:3]}.")

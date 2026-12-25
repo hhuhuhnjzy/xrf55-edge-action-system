@@ -10,9 +10,7 @@ __pycache__/
 *.part
 .venv/
 experiments/cache/
-experiments/edge/data/
 experiments/results/*.npz
 experiments/results-rerun/
-/experiments/edge/离线演示.html
 /experiments/XRF55三方向_离线演示.html
 /xrf55-node-benchmark.json

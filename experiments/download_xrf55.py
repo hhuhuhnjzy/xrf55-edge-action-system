@@ -13,7 +13,7 @@ import urllib.request
 import zipfile
 import zlib
 
-from protocol import LABELS, RANGES_API, RFID_RELEASE, RGB_RELEASE, SPLIT_SUBJECTS, Sample, TRIALS, VIDEO_TRIALS
+from protocol import RANGES_API, RFID_RELEASE, RGB_RELEASE, Sample, rfid_samples, rgb_samples
 
 AGENT = {"User-Agent": "kaggle-api-v1.7", "Accept-Encoding": "identity"}
 CD_PATTERN = re.compile(r"bytes (\d+)-(\d+)/(\d+)")
@@ -164,9 +164,14 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("cache"))
     parser.add_argument("--reuse-rfid", type=Path)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--rgb-version", type=int, help="Kaggle RGB dataset version number")
     options = parser.parse_args()
     rfid = options.kind == "rfid"
     release = RFID_RELEASE if rfid else RGB_RELEASE
+    if options.rgb_version is not None:
+        if rfid or options.rgb_version < 1:
+            parser.error("--rgb-version requires rgb or inspect-rgb and a positive version number")
+        release += f"?datasetVersionNumber={options.rgb_version}"
     print(f"Public Kaggle release {release}", flush=True)
     with RemoteZip(release) as remote, zipfile.ZipFile(remote) as archive:
         if options.kind == "inspect-rgb":
@@ -184,18 +189,17 @@ def main():
                 if sample in available:
                     raise ValueError(f"Duplicate sample identifier {sample}")
                 available[sample] = item
-        people = sorted({subject for group in SPLIT_SUBJECTS.values() for subject in group}) if rfid else SPLIT_SUBJECTS["train"]
-        trials = TRIALS if rfid else VIDEO_TRIALS
-        groups = [(person, [Sample(person, label, trial) for label in LABELS for trial in trials]) for person in people]
-        accepted = {person: group for person, group in groups if all(sample in available for sample in group)}
-        print("Complete participants", list(accepted), flush=True)
-        if (rfid and len(accepted) != len(groups)) or (not rfid and len(accepted) < 3):
-            raise RuntimeError(f"Insufficient complete participants in archive {release}")
-        pairs = [(sample, available[sample]) for group in accepted.values() for sample in group]
+        samples = rfid_samples() if rfid else rgb_samples()
+        missing = [sample.key for sample in samples if sample not in available]
+        if missing:
+            raise RuntimeError(f"{release} lacks {len(missing)} required trials, including {missing[:5]}")
+        accepted = sorted({sample.subject for sample in samples})
+        print("Selected participants", accepted, flush=True)
+        pairs = [(sample, available[sample]) for sample in samples]
         files = retrieve(remote, pairs, options.output / options.kind, ".npy" if rfid else ".mkv",
                          options.workers, options.reuse_rfid if rfid else None)
         (options.output / (options.kind + "_provenance.json")).write_text(json.dumps(
-            dict(release=release, archive_size=remote.length, participants=list(accepted), files=files),
+            dict(release=release, archive_size=remote.length, participants=accepted, files=files),
             indent=2), encoding="utf-8")
         print(f"Verified {len(files)} members.", flush=True)
 

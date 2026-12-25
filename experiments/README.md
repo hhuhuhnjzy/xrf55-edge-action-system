@@ -1,11 +1,10 @@
-
 # XRF55 三方向 GPU 实测
 
-边缘计算课第二阶段。按第一阶段第 13–15 页分别验证 RF-CLIP 零样本、射频类别增量和数据集蒸馏。交付目录中的离线 HTML 在浏览器中展示三项结果，并现场运行 4、6、8 类的本地 LDA 发布原型。
+这部分记录了 RF-CLIP 零样本识别、类别增量和数据集蒸馏三组对照。可在[离线演示](../download/XRF55-offline.zip)的「GPU 对照实验」里切换设置，或直接查看[逐项结果](results/experiment_summary.csv)。现场发布使用 8 类 LDA，下面的训练实验使用 12 类动作。
 
 ## 数据和运行环境
 
-实测使用 Apple M5 Pro 的 20 核 GPU、macOS 27.2.1、Python 3.12.16、PyTorch 2.11.0，设备记录是 `mps`，关闭算子 CPU 回退。媒体文件解码用 PyAV。GPU 使用冻结的编码器提取特征并训练分类模型。浏览器中的实时增量原型使用本机 CPU。
+实测使用 Apple M5 Pro 的 20 核 GPU、macOS 27.2.1、Python 3.12.16、PyTorch 2.11.0，设备记录是 `mps`，关闭算子 CPU 回退。媒体文件解码用 PyAV。GPU 使用冻结的编码器提取特征并训练分类模型。浏览器中的本地增量原型使用本机 CPU。
 
 选择 XRF55 场景 1 的 12 类动作，11 位参与者每类 20 次，总计 2,640 个 5 秒 RFID 片段。参与者按编号划分，训练 01–06 共 1,440 个窗口，验证 07–08 共 480 个窗口，测试 09–11 共 720 个窗口。每窗为 23×148 的预处理相位。相位差、时序包络和频谱等 136 维描述符与课堂原型共用。公开视频按人员、动作、试次与 RFID 配对，从 01、03、04、05、06 号训练人员取每类前 10 次，得到 600 对。同一个人的窗口只进入一个集合。
 
@@ -40,18 +39,29 @@ python3 -m venv .venv
 
 按样本下载官方归档的一部分，RGB 小子集约 1 GiB。RGB 同步片段的窗口依据官方匿名试次键匹配。预训练权重校验 SHA-256，数据归档成员校验 CRC 并保存文件摘要。重复训练可以复用 `cache/` 中的本机特征。
 
-默认使用 Apple GPU。使用 CPU 时，为 `encode_media.py` 和 `run_all.py` 两条命令加 `--device cpu`。新一轮结果保存在 `results-rerun/`。在仓库根目录执行 `node scripts/build.mjs` 可查看已归档的对照结果。要从本机新一轮数据生成带单窗预测的实验页面，在 `experiments/` 运行：
+RFID 使用 v3。原实验没有记录 RGB 的 Kaggle 版本号，因此默认按公开归档读取，已知版本时可在下载 RGB 的命令后加 `--rgb-version N`。下载、编码和审计使用同一份 600 个试次键，缺少任何一条都会报错。新一轮的归档标识与逐文件摘要保存在 `cache/rgb_provenance.json`，可用来核对重跑数据。仅凭试次键无法证明不同版本的文件内容完全相同。
+
+默认使用 Apple GPU。使用 CPU 时，为 `encode_media.py` 和 `run_all.py` 两条命令加 `--device cpu`。新一轮结果保存在 `results-rerun/`。
+
+## 从本地缓存重新生成演示数据
+
+以下命令均在 `experiments/` 执行。只重建浏览器数据时，完成 RFID 下载和 `prepare_rfid.py` 后运行第一条命令即可，GPU 面板使用仓库中的汇总结果。完成全套训练后，第二条命令会额外加载本地逐窗预测，用于核查分数。
 
 ```sh
-.venv/bin/python build_demo.py --results results-rerun
+.venv/bin/python build_demo.py --cache cache --data-dir cache/browser-data --output ../dist/rfid.html
+.venv/bin/python build_demo.py --cache cache --results results-rerun --data-dir cache/rerun-data --output ../dist/rerun.html
 ```
+
+导出脚本从 2,640 个窗口中按参与者、动作和试次筛出 1,760 个八类窗口，每个保留 136 个 Float32 特征。测试人员各动作的第 1、11 次录制用作波形回放，共 48 窗。输出目录包含 `manifest.json`、`features.f32`、`recordings.f32` 和 `gpu-evidence.json`。在仓库根目录运行 `node scripts/build.mjs dist/rfid.html experiments/cache/browser-data` 也可以从这四个文件构建。新数据不复用旧的浏览器计时，打开后请在「性能评测」中运行本机评测。
+
+运行 `.venv/bin/python test_export.py` 可离线检查配对键、导出顺序以及四份归档结果与演示面板的一致性，测试只依赖 NumPy。
 
 ## 证据文件
 
 - `results/experiment_summary.csv` 保存对照均值、标准差和设备。四份实验 JSON 保存种子级数据、参数、模型以及每阶段结果。
 - `results/audit.json` 记录对数据分割、真实配对和 126,360 条预测的复核。重复试验计数可包含同一测试窗口。
 - 预处理在本机 `cache/` 生成 RFID 和媒体特征。复训在 `results-rerun/` 生成逐窗预测和合成特征，用于本地复核。
-- `edge/` 是浏览器 LDA 原型。GPU 对照采用 12 类，现场发布原型采用原先的 8 类子集。
+- [特征提取和 LDA](../src/domain/rfid.mjs) 由实验预处理和浏览器共用，两个入口也使用同一套[页面构建脚本](../scripts/build.mjs)。
 
 ## 来源
 

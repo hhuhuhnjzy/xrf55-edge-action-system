@@ -49,7 +49,7 @@ class Corpus:
 def cli(desc):
     parser = argparse.ArgumentParser(description=desc)
     parser.add_argument("--cache", type=Path, default=Path("cache"))
-    parser.add_argument("--output", type=Path, default=Path("results"))
+    parser.add_argument("--output", type=Path, default=Path("results-rerun"))
     parser.add_argument("--device", choices=("mps", "cpu"), default="mps")
     return parser
 

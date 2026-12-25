@@ -91,25 +91,42 @@ function zeroShots(out, data) {
   out.append(split,overview);
 }
 
-function incremental(out,data) {
-  const panel=card('逐批扩类的 GPU 对照','同一 MLP 的 6、9、12 类实验，留出人员测试。');
-  const stage=labSelect('训练阶段',[[3,'末轮 12 类'],[2,'中间 9 类'],[1,'基础 6 类']]);
-  const controls=node('div','lab-controls');
-  controls.append(stage.label);
-  const results=node('div','table-wrap');
-  panel.append(controls,results);
-  function show() {
-    const rows=Object.entries(data.incremental[stage.select.value]).map(([name,m])=>[
-      models[name],percent(m.overall.mean),percent(m.old?.mean??null),percent(m.new?.mean??null),
-      m.forgetting?points(m.forgetting.mean,1)+' 个百分点':'—',
-    ]);
-    results.replaceChildren(table(['更新方法','总体','旧类','新类','遗忘'],rows));
+export function describeStage(metrics) {
+  if (metrics.shared_base) {
+    return '基础 6 类准确率为 ' + percent(metrics.shared_base.overall.mean) +
+      '。从下一阶段开始，分别评估已学动作和新增动作。';
   }
-  stage.select.addEventListener('change',show);
+  const { new_only: only, replay, joint } = metrics;
+  return '仅用新类更新时，旧类准确率为 ' + percent(only.old.mean) +
+    '。每个旧类回放 10 个窗口后，旧类准确率为 ' + percent(replay.old.mean) +
+    '，新类准确率为 ' + percent(replay.new.mean) +
+    '。全量重训的旧类准确率为 ' + percent(joint.old.mean) + '。';
+}
+
+function incremental(out, data) {
+  const panel = card('逐批扩类的 GPU 对照', '同一 MLP 的 6、9、12 类实验，留出人员测试。');
+  const stage = labSelect('训练阶段', [[3, '末轮 12 类'], [2, '中间 9 类'], [1, '基础 6 类']]);
+  const controls = node('div', 'lab-controls');
+  controls.append(stage.label);
+  const results = node('div', 'table-wrap');
+  panel.append(controls, results);
+  const detail = card('各阶段的识别结果', '表中数值为三个随机种子的平均值。');
+  const note = node('p', 'notice');
+  note.setAttribute('aria-live', 'polite');
+  detail.append(note);
+
+  function show() {
+    const metrics = data.incremental[stage.select.value];
+    const rows = Object.entries(metrics).map(([name, m]) => [
+      models[name], percent(m.overall.mean), percent(m.old?.mean ?? null), percent(m.new?.mean ?? null),
+      m.forgetting ? points(m.forgetting.mean, 1) + ' 个百分点' : '—',
+    ]);
+    results.replaceChildren(table(['更新方法', '总体', '旧类', '新类', '遗忘'], rows));
+    note.textContent = describeStage(metrics);
+  }
+  stage.select.addEventListener('change', show);
   show();
-  const detail=card('看旧类的保留情况','末轮新旧动作同时参与识别。');
-  detail.append(node('p','notice','仅新类更新的旧类准确率为 1.2%，每类回放 10 个窗口后为 23.0%。全量重训为 42.0%。'));
-  out.append(panel,detail);
+  out.append(panel, detail);
 }
 
 function distillation(out,data) {

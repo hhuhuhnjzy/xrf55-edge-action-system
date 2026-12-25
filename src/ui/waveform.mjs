@@ -34,16 +34,16 @@ export class PhasePlayer {
     this.#button = button;
     new ResizeObserver(() => this.draw()).observe(canvas);
     control.addEventListener('input', () => {
-      this.pause();
       this.#seek(Number(control.value));
+      this.pause();
     });
     button.addEventListener('click', () => this.#frame ? this.pause() : this.play());
   }
 
   setClip(clip) {
-    this.pause();
     this.#traces = seriesFor(clip);
     this.#seek(0);
+    this.pause();
   }
 
   pause() {

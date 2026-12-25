@@ -1,19 +1,24 @@
 import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { createCorpus, floatsFromBytes } from '#corpus';
 
-const dataURL = filename => new URL(`../data/${filename}`, import.meta.url);
+export const defaultData = fileURLToPath(new URL('../data/', import.meta.url));
 
-export async function readInputs() {
+export async function readInputs(directory = defaultData) {
   const [manifest, features, recordings, gpu] = await Promise.all([
-    readFile(dataURL('manifest.json'), 'utf8'),
-    readFile(dataURL('features.f32')),
-    readFile(dataURL('recordings.f32')),
-    readFile(dataURL('gpu-evidence.json'), 'utf8'),
+    readFile(join(directory, 'manifest.json'), 'utf8'),
+    readFile(join(directory, 'features.f32')),
+    readFile(join(directory, 'recordings.f32')),
+    readFile(join(directory, 'gpu-evidence.json'), 'utf8'),
   ]);
-  return {manifest: JSON.parse(manifest), features, recordings, gpu: JSON.parse(gpu)};
+  return { manifest: JSON.parse(manifest), features, recordings, gpu: JSON.parse(gpu) };
 }
 
-export async function readCorpus() {
-  const input = await readInputs();
+export function corpusFromInputs(input) {
   return createCorpus(input.manifest, floatsFromBytes(input.features), floatsFromBytes(input.recordings));
+}
+
+export async function readCorpus(directory = defaultData) {
+  return corpusFromInputs(await readInputs(directory));
 }

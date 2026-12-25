@@ -10,7 +10,7 @@ from torch.nn import functional as F
 
 from common import Corpus, cli, environment, get_device, tensor, tick, write_json
 from fetch_weights import AUDIO_SHA, AUDIO_URL, CLIP_SHA, CLIP_URL, checksum
-from protocol import ACTION, LABELS, RGB_DATASET, SPLIT_SUBJECTS, VIDEO_TRIALS
+from protocol import ACTION, LABELS, RGB_DATASET, check_video_keys
 
 FRAME_TIMES = (0.8, 1.9, 3.0, 4.1)
 PROMPT_TEMPLATES = (
@@ -142,10 +142,9 @@ def clip_features(cache, corpus, device):
     provenance = json.loads((cache / "rgb_provenance.json").read_text())
     keys = np.array([media["key"] for media in provenance["files"]])
     keys = np.array(sorted(keys.tolist()))
-    if len(set(keys)) != len(keys) or not set(keys) <= set(corpus.keys):
-        raise ValueError("Video index must match unique RFID keys")
-    if any(int(key[0:2]) not in SPLIT_SUBJECTS["train"] or int(key[-2:]) not in VIDEO_TRIALS for key in keys):
-        raise ValueError("RGB cache contains a non-training participant or trial")
+    check_video_keys(keys)
+    if not set(keys) <= set(corpus.keys):
+        raise ValueError("Video index does not match RFID keys")
     batch_size = 12
     prompts = {str(label): [template.format(ACTION[label][1]) for template in PROMPT_TEMPLATES]
                for label in LABELS}

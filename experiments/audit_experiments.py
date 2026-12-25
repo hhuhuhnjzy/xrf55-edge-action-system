@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from protocol import BATCHES, FOLDS, LABELS, SEEDS, SPLIT_SUBJECTS
+from protocol import BATCHES, FOLDS, LABELS, SEEDS, SPLIT_SUBJECTS, check_video_keys
 
 
 def metadata(key):
@@ -37,7 +37,7 @@ def audit(cache, output):
         assert not any(groups[a] & groups[b] for a, b in
                        (("train", "validation"), ("train", "test"), ("validation", "test")))
     with np.load(cache / "paired_media.npz", allow_pickle=False) as p:
-        assert len(p["video_keys"]) == len(set(p["video_keys"])) == 600
+        check_video_keys(p["video_keys"])
         assert set(p["video_keys"]) <= groups["train"]
         assert list(p["label_ids"]) == list(LABELS)
         assert np.isfinite(p["text_embeddings"]).all() and np.isfinite(p["video_embeddings"]).all()
@@ -148,7 +148,7 @@ def write_summary(output, reports, device):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=Path("cache"))
-    parser.add_argument("--output", type=Path, default=Path("results"))
+    parser.add_argument("--output", type=Path, default=Path("results-rerun"))
     options = parser.parse_args()
     audit(options.cache, options.output)
 
